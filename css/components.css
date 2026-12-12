@@ -4,15 +4,47 @@
   padding-top: var(--space-9);
 }
 
+/* Mobile: photo sits above the name. From 48em: beside it. */
 .site-identity {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+@media (min-width: 48em) {
+  .site-identity {
+    flex-direction: row;
+  }
+}
+
+.identity-text {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-1);
+  min-width: 0;
+}
+
+/* 64px circle for the profile photo. */
+.avatar {
+  flex: none;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .logo {
   font-size: var(--text-lg);
   font-weight: var(--weight-regular);
+  margin-bottom: calc(var(--base-half) - var(--space-1)); /* 4 to the title: the stack's 8, less 4 */
 }
 
 .title {
@@ -60,11 +92,77 @@
 
 
 /* ---------- Body copy ---------- */
+/* The opening line is set as display type: larger, medium rather than
+   bold, tight leading and tracking, balanced across its lines. */
 .intro-heading {
-  font-size: var(--text-base);
+  margin-top: var(--space-3);     /* 16, plus the stack's 8 = 24 below the location */
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--weight-medium);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-title);
+}
+
+/* ---------- Page nav ----------
+   Between two hairlines under the header. The section in view is marked
+   aria-current by JS and set bold with a solid underline; the rest sit at
+   text colour and take the link blue on hover. */
+.page-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-top: var(--space-6);    /* 40 below the header */
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .page-nav {
+    background-color: var(--color-bg);
+  }
+}
+
+/* The bar runs full width so text never shows beside it; the hairlines
+   and links keep to the measure. */
+.page-nav > .page-nav-list {
+  grid-column: var(--measure-start) / span var(--measure-span);
+  border-block: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-6);    /* 40 between items */
+  list-style: none;
+}
+
+.page-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-size); /* 44 */
+  padding-block: var(--space-1);
+  font-size: var(--text-link);   /* 16 */
+  color: var(--color-text);
+  text-decoration: none;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+  transition: color var(--duration) var(--ease);
+}
+
+.page-nav-link:hover,
+.page-nav-link:focus-visible {
+  color: var(--color-link);
+}
+
+.page-nav-link[aria-current] {
+  color: var(--color-title);
   font-weight: var(--weight-bold);
-  line-height: var(--leading-body);
-  margin-bottom: var(--space-4);
+  text-decoration-line: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-nav-link {
+    transition: none;
+  }
 }
 
 .content-wrapper p {
@@ -73,6 +171,126 @@
 
 .content-wrapper p:last-child {
   margin-bottom: 0;
+}
+
+/* ---------- Experience ---------- */
+.experience {
+  margin-top: var(--space-8);    /* 64 below the copy */
+}
+
+/* Set in the intro's display face, one step down: same family, same
+   tight tracking, so the page reads as one typographic voice. No rule,
+   no colour change; size and spacing carry the hierarchy. */
+.experience-heading {
+  padding-top: var(--space-4);   /* 24 below the rule, as on Get in touch */
+  border-top: 1px solid var(--color-title);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);     /* 24 */
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.015em;
+  margin-bottom: var(--space-4); /* 24 to the first role */
+}
+
+.job-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);           /* 32 between roles */
+  list-style: none;
+}
+
+/* Each role: text on the left, the icon at the far right, its top level
+   with the top of the job title. */
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--app-icon-size);
+  column-gap: var(--space-4);    /* 24 between text and icon */
+  align-items: start;
+  padding-bottom: var(--space-5); /* 32 above the hairline */
+  border-bottom: 1px solid var(--color-border); /* same hairline as the contact rows */
+}
+
+.job:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.job > :not(.app-icon) {
+  grid-column: 1;
+}
+
+.job-desc {
+  margin-top: var(--space-1);    /* 8 below the dates */
+}
+
+/* 40px app icon. Corner radius follows the app icon ratio, about 22% of
+   the side. */
+.app-icon {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  width: var(--app-icon-size);
+  height: var(--app-icon-size);
+  border-radius: calc(var(--app-icon-size) * 0.225);
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.app-icon--urban-sports-club { background-color: var(--icon-urban-sports-club); }
+.app-icon--corsearch         { background-color: var(--icon-corsearch); }
+.app-icon--equiti            { background-color: var(--icon-equiti); }
+.app-icon--oanda             { background-color: var(--icon-oanda); }
+.app-icon--intudigital       { background-color: var(--icon-intudigital); }
+
+/* Dark: a faint inner ring, so the black icon doesn't vanish into the
+   near-black page. */
+@media (prefers-color-scheme: dark) {
+  .app-icon {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+  }
+}
+
+.app-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.job-title {
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-body);
+}
+
+.content-wrapper .job p {
+  margin-bottom: 0;
+}
+
+/* Links, everywhere on the page: a solid hairline in a soft tint of the
+   text colour, firming to full strength and the link blue on hover and
+   focus. Quiet at rest, unmistakable on intent. */
+.job-company a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  transition: color var(--duration) var(--ease),
+              text-decoration-color var(--duration) var(--ease);
+}
+
+.job-company a:hover,
+.job-company a:focus-visible {
+  color: var(--color-link);
+  text-decoration-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job-company a {
+    transition: none;
+  }
+}
+
+.job-meta {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
 }
 
 /* ---------- Icons ---------- */
@@ -86,121 +304,69 @@
 }
 
 /* ---------- Footer ----------
-   One rhythm down the block: 32, the heading, 32, the links, 64, the
-   copyright, 128. Inside the links it is 24 between rows and nothing
-   else. */
+   A ruled contact sheet: a solid rule above the heading, then one row per
+   channel, "Label: value", divided by hairlines. No icons; the label names
+   the channel and the value is the link. 64 above (from the content
+   wrapper), 64 to the copyright, 64 below. */
 .site-footer {
-  padding-bottom: calc(var(--space-8) * 2); /* 128 below the copyright */
+  padding-bottom: var(--space-8); /* 64 below the copyright */
 }
 
+/* Matches .experience-heading: the intro's display face, one step down,
+   here under a solid rule that opens the section. */
 .contact-heading {
-  padding-top: var(--space-5);   /* 32, on top of the content wrapper's own */
-  font-size: var(--text-xl);
-  font-weight: var(--weight-regular);
+  padding-top: var(--space-4);   /* 24 below the rule */
+  border-top: 1px solid var(--color-title);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);     /* 24 */
+  font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
-  color: var(--color-title);
+  letter-spacing: -0.015em;
 }
 
 .contact-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);           /* 24 between rows */
   list-style: none;
-  margin-top: var(--space-5);    /* 32 below the heading */
+  margin-top: var(--space-3);    /* 16 to the first row */
   margin-bottom: var(--space-8); /* 64 above the copyright */
 }
 
-/* Block level, so the row box is exactly the 24px line and the 24px gap
-   between rows measures true, and so the target runs the full measure
-   rather than stopping at the end of the label. */
-.contact-link {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);           /* 24 between chip and label */
-  color: var(--color-title);
-  text-decoration: none;
-  transition: color var(--duration) var(--ease);
-}
-
-.contact-link--email    { --hue: var(--hue-email); }
-.contact-link--phone    { --hue: var(--hue-phone); }
-.contact-link--whatsapp { --hue: var(--hue-whatsapp); }
-.contact-link--linkedin { --hue: var(--hue-linkedin); }
-
-/* The chip carries the background, the glyph inside carries the mask. They
-   have to be two elements: a mask clips an element's own background to the
-   glyph, so one element cannot be both. 48px also puts the row back over
-   the 44px touch target floor. */
-.contact-chip {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: var(--base-x6);         /* 48 */
-  height: var(--base-x6);
-  border-radius: 50%;
-  /* Light: the hue fills the chip, the glyph is drawn in ink. The mapping
-     lives here rather than on :root because --hue is set on the row, and a
-     custom property only resolves where it is used. */
-  background-color: var(--hue);
-  color: #000000;
-}
-
-/* Dark: the chip drops to the page surface and the hue moves onto the glyph,
-   so each channel keeps its colour instead of glowing as a pastel disc. */
-@media (prefers-color-scheme: dark) {
-  .contact-chip {
-    background-color: var(--color-surface);
-    color: var(--hue);
-  }
-}
-
-/* Glyphs are masked rather than drawn, so they take the chip's currentColor
-   and follow the theme instead of staying black on a dark page. */
-.contact-chip .icon {
-  --icon-size: calc(var(--base-x2) + var(--base-half)); /* 20 */
-}
-
-/* The label sits at text colour and carries the affordance as a standing
-   dotted underline. Dotted lays down less ink than solid, so it is drawn at
-   full text colour to keep the line itself above the 3:1 non-text floor.
-   Hover and focus take it to the link blue; the chip keeps its hue, since
-   that is identity rather than state. */
-.contact-label {
+.contact-row {
+  padding-block: var(--space-3); /* 16 above and below each row */
   font-size: var(--text-link);   /* 16 */
-  text-decoration: underline dotted;
+  color: var(--color-text);
+}
+
+.contact-row + .contact-row {
+  border-top: 1px solid var(--color-border);
+}
+
+.contact-key {
+  font-weight: var(--weight-medium);
+  color: var(--color-title);
+}
+
+/* Same hairline as the company links. */
+.contact-link {
+  color: var(--color-title);
+  text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  overflow-wrap: anywhere;
+  transition: color var(--duration) var(--ease),
+              text-decoration-color var(--duration) var(--ease);
 }
 
 .contact-link:hover,
 .contact-link:focus-visible {
   color: var(--color-link);
+  text-decoration-color: currentColor;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .contact-link {
     transition: none;
   }
-}
-
-.icon-email {
-  -webkit-mask-image: url("../assets/email.svg");
-          mask-image: url("../assets/email.svg");
-}
-
-.icon-phone {
-  -webkit-mask-image: url("../assets/phone.svg");
-          mask-image: url("../assets/phone.svg");
-}
-
-.icon-whatsapp {
-  -webkit-mask-image: url("../assets/whatsapp.svg");
-          mask-image: url("../assets/whatsapp.svg");
-}
-
-.icon-linkedin {
-  -webkit-mask-image: url("../assets/linkedin.svg");
-          mask-image: url("../assets/linkedin.svg");
 }
 
 /* Brand marks live as files in assets/ and are masked, not drawn,
