@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme: dark)">
     <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/instrument-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/main.css?v=20261213y">
+    <link rel="stylesheet" href="css/main.css?v=20261214j">
 </head>
 <body>
 
@@ -19,11 +19,20 @@
 
     <!-- Floating pill, fixed to the bottom of the screen. -->
     <nav class="page-nav" aria-label="Sections">
-        <ul class="page-nav-list">
+        <!-- Narrow screens only: opens the list below as a small panel. -->
+        <button class="page-nav-toggle" type="button" aria-expanded="false" aria-controls="page-nav-menu" aria-label="Menu" hidden>
+            <span class="page-nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <ul class="page-nav-list" id="page-nav-menu">
             <li><a class="page-nav-link" href="#about">About</a></li>
             <li><a class="page-nav-link" href="#experience">Experience</a></li>
             <li><a class="page-nav-link" href="#contact">Contact</a></li>
         </ul>
+        <!-- Collapsed nav only: WhatsApp beside Call. -->
+        <a class="page-nav-call page-nav-whatsapp" href="https://wa.me/31682019982" target="_blank" rel="noopener" hidden>
+            <span class="icon icon-mask icon-whatsapp" aria-hidden="true"></span>
+            <span class="page-nav-call-label">WhatsApp</span><span class="visually-hidden"> (opens in new tab)</span>
+        </a>
         <a class="page-nav-call" href="tel:+31682019982">
             <span class="icon icon-mask icon-phone" aria-hidden="true"></span>
             <span class="page-nav-call-label">Call</span>
@@ -32,8 +41,8 @@
 
     <main>
         <div class="container content-wrapper">
-            <div class="about" id="about">
-                <p class="intro-heading">Software tells a story.<br> I make it easy to follow.</p>
+            <section class="about" id="about" aria-labelledby="about-heading">
+                <h2 class="intro-heading" id="about-heading">Software tells a story.<br> I make it easy to follow.</h2>
 
                 <p>I'm a Senior Product Designer based in The Netherlands. For more than 15 years I've turned complicated software into experiences that feel obvious. My work sits at the intersection of systems thinking, user research, and a quiet obsession with using the latest tools and technologies to remove friction.</p>
 
@@ -42,44 +51,44 @@
                 <p>Originally from South Africa, I've led design teams across London, Dubai and Amsterdam through platform migrations, CMS rebuilds and design system overhauls. I design less for how a product looks and more for whether someone can use it without ever having to think about it.</p>
 
                 <p>Good design leaves nothing to explain.</p>
-            </div>
+            </section>
 
             <section class="experience" id="experience" aria-labelledby="experience-heading">
-                <h3 class="experience-heading" id="experience-heading">Experience</h3>
+                <h2 class="experience-heading" id="experience-heading">Experience</h2>
                 <ol class="job-list">
                     <li class="job">
                         <a class="app-icon" href="https://urbansportsclub.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/urbansportsclub.png" alt="" width="48" height="48" loading="lazy" decoding="async"></a>
-                        <h4 class="job-title">Senior Product Designer</h4>
-                        <p class="job-company"><a href="https://urbansportsclub.com" target="_blank" rel="noopener">Urban Sports Club</a></p>
-                        <p class="job-meta">Aug 2025 to Present · Amsterdam</p>
+                        <h3 class="job-title">Senior Product Designer</h3>
+                        <p class="job-company"><a href="https://urbansportsclub.com" target="_blank" rel="noopener">Urban Sports Club<span class="visually-hidden"> (opens in new tab)</span></a></p>
+                        <p class="job-meta"><time datetime="2025-08">Aug 2025</time> to Present · Amsterdam</p>
                         <p class="job-desc">I am embedded in the Member Growth team, where every touchpoint in the acquisition funnel is optimised to attract new members, increase upgrades and improve retention. I use AI extensively across all workflows to prototype, test and learn faster, so we ship quality at pace.</p>
                     </li>
                     <li class="job">
                         <a class="app-icon" href="https://corsearch.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/corsearch.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></a>
-                        <h4 class="job-title">Senior UX/UI Designer</h4>
-                        <p class="job-company"><a href="https://corsearch.com" target="_blank" rel="noopener">Corsearch</a></p>
-                        <p class="job-meta">Jul 2024 to Jul 2025 · Amsterdam</p>
+                        <h3 class="job-title">Senior UX/UI Designer</h3>
+                        <p class="job-company"><a href="https://corsearch.com" target="_blank" rel="noopener">Corsearch<span class="visually-hidden"> (opens in new tab)</span></a></p>
+                        <p class="job-meta"><time datetime="2024-07">Jul 2024</time> to <time datetime="2025-07">Jul 2025</time> · Amsterdam</p>
                         <p class="job-desc">I worked on the redesigned Takedown View, the core tool Enforcement teams use to send and track IP takedowns. Every notice now shows its status and who acts next: a person, the AI or an automated rule. I tested it with Enforcers, Admins and Moderators, and early results showed fewer errors and faster processing.</p>
                     </li>
                     <li class="job">
                         <a class="app-icon" href="https://www.equiti.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/equit.png" alt="" width="48" height="48" loading="lazy" decoding="async"></a>
-                        <h4 class="job-title">Head of User Experience &amp; Design</h4>
-                        <p class="job-company"><a href="https://www.equiti.com" target="_blank" rel="noopener">Equiti</a></p>
-                        <p class="job-meta">Aug 2021 to Apr 2024 · London</p>
-                        <p class="job-desc">I led design teams across London, Dubai, Jordan and Kenya through the <a href="https://www.equiti.com" target="_blank" rel="noopener">Equiti.com</a> redesign. We achieved an 11.5% lift in conversion, 35% fewer onboarding steps and compliance sign off in half the time. We delivered a new CMS, an extensive design system across the website, apps and customer portal, and a regional site structure that makes regulatory compliance easier across various regions and jurisdictions.</p>
+                        <h3 class="job-title">Head of User Experience &amp; Design</h3>
+                        <p class="job-company"><a href="https://www.equiti.com" target="_blank" rel="noopener">Equiti<span class="visually-hidden"> (opens in new tab)</span></a></p>
+                        <p class="job-meta"><time datetime="2021-08">Aug 2021</time> to <time datetime="2024-04">Apr 2024</time> · London</p>
+                        <p class="job-desc">I led design teams across London, Dubai, Jordan and Kenya through the <a href="https://www.equiti.com" target="_blank" rel="noopener">Equiti.com<span class="visually-hidden"> (opens in new tab)</span></a> redesign. We achieved an 11.5% lift in conversion, 35% fewer onboarding steps and compliance sign off in half the time. We delivered a new CMS, an extensive design system across the website, apps and customer portal, and a regional site structure that makes regulatory compliance easier across various regions and jurisdictions.</p>
                     </li>
                     <li class="job">
                         <a class="app-icon" href="https://www.oanda.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/oanda.png" alt="" width="48" height="48" loading="lazy" decoding="async"></a>
-                        <h4 class="job-title">Senior UX/UI Designer</h4>
-                        <p class="job-company"><a href="https://www.oanda.com" target="_blank" rel="noopener">OANDA</a></p>
-                        <p class="job-meta">Mar 2018 to Aug 2021 · London</p>
-                        <p class="job-desc">My redesign of OANDA grew new traded accounts by 20%. I rebuilt <a href="https://www.oanda.com" target="_blank" rel="noopener">oanda.com</a> from scratch on a new CMS and replaced one form for everyone with onboarding tailored to each market's regulations. The old site held all content in one silo and guessed each visitor's market from IP address, location and browser language. That showed people the wrong language and products their region did not allow. Our team replaced it with an information architecture of regional subfolders, each with its own localised content, and a custom design system.</p>
+                        <h3 class="job-title">Senior UX/UI Designer</h3>
+                        <p class="job-company"><a href="https://www.oanda.com" target="_blank" rel="noopener">OANDA<span class="visually-hidden"> (opens in new tab)</span></a></p>
+                        <p class="job-meta"><time datetime="2018-03">Mar 2018</time> to <time datetime="2021-08">Aug 2021</time> · London</p>
+                        <p class="job-desc">My redesign of OANDA grew new traded accounts by 20%. I rebuilt <a href="https://www.oanda.com" target="_blank" rel="noopener">oanda.com<span class="visually-hidden"> (opens in new tab)</span></a> from scratch on a new CMS and replaced one form for everyone with onboarding tailored to each market's regulations. The old site held all content in one silo and guessed each visitor's market from IP address, location and browser language. That showed people the wrong language and products their region did not allow. Our team replaced it with an information architecture of regional subfolders, each with its own localised content, and a custom design system.</p>
                     </li>
                     <li class="job">
                         <div class="app-icon"><img src="assets/intu.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></div>
-                        <h4 class="job-title">UX/UI Designer</h4>
+                        <h3 class="job-title">UX/UI Designer</h3>
                         <p class="job-company">IntuDigital</p>
-                        <p class="job-meta">May 2017 to Mar 2018 · London</p>
+                        <p class="job-meta"><time datetime="2017-05">May 2017</time> to <time datetime="2018-03">Mar 2018</time> · London</p>
                         <p class="job-desc">I owned user research and design quality for intu.co.uk, one of the UK's largest shopping and content platforms. I led UX for the Black Friday and Christmas campaigns, worked on the redesigned gift card and centre homepages, and ran the usability testing that informed each design.</p>
                     </li>
                 </ol>
@@ -89,6 +98,6 @@
 
     <div id="footer-container"></div>
 
-    <script src="js/main.js?v=20261213y"></script>
+    <script src="js/main.js?v=20261214j"></script>
 </body>
 </html>

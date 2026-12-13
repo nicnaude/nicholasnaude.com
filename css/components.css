@@ -73,6 +73,48 @@ button.avatar {
   border-radius: 50%;            /* a circle, like the avatar */
 }
 
+/* Close: a white 44 circle on the photo's top-right, with a black cross
+   drawn from two bars. White in both themes, over the dark backdrop.
+   Focused first when the lightbox opens. */
+.lightbox-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: var(--target-size);
+  height: var(--target-size);
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+  cursor: pointer;
+}
+
+.lightbox-close::before,
+.lightbox-close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--base-x2);         /* 16 */
+  height: 2px;
+  border-radius: 1px;
+  background-color: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.lightbox-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.lightbox-close:focus-visible {
+  outline-color: #ffffff;
+}
+
+.lightbox {
+  position: fixed;               /* containing block for the close button */
+}
+
 .lightbox::backdrop {
   background-color: rgb(0 0 0 / 75%);
   backdrop-filter: blur(8px);
@@ -209,11 +251,15 @@ button.avatar {
 }
 
 /* ---------- Page nav ----------
-   A pill floating at the bottom of the screen, centred and as wide as its
-   links, with a round black call button 4 to its right. Same height and type as before: 44 links between 1px edges. The
-   section in view is marked aria-current by JS and set bold with a solid
-   underline; the rest sit at text colour and take the link blue on hover.
-   Clears the home indicator on phones via the safe area inset. */
+   Floats at the bottom of the screen, centred: a glass pill of section
+   links, then a blue Call pill 4 to its right, both 46 tall (44 plus 1px
+   edges). The section in view is marked aria-current by JS and set bold
+   with a solid underline. Clears the home indicator via the safe area.
+
+   480 and narrower: the links collapse behind a round glass menu button
+   with a two-line icon; Call stays as it is. The button opens the links
+   as a small glass panel that grows up and to the right from its
+   bottom-left corner. */
 .page-nav {
   position: fixed;
   left: 50%;
@@ -222,8 +268,8 @@ button.avatar {
   transform: translateX(-50%);
   max-width: calc(100vw - 2 * var(--grid-margin));
   display: flex;
-  align-items: stretch;          /* the call button takes the pill's height */
-  gap: var(--base-half);         /* 4 between the pill and the call button */
+  align-items: stretch;          /* every pill takes the same height */
+  gap: var(--base-half);         /* 4 between pills */
 }
 
 /* Block-level items, so no inline line box adds space under the links:
@@ -232,16 +278,13 @@ button.avatar {
   display: flex;
 }
 
-/* Liquid glass: a translucent tint that blurs and lifts the saturation
-   of whatever scrolls behind, a thin bright rim, a specular highlight
-   along the top edge and a soft shadow to float it. Falls back to the
-   solid page colour where backdrop-filter isn't supported. */
-.page-nav-list {
-  display: flex;
-  column-gap: var(--space-6);    /* 40 between items */
-  padding-inline: var(--space-4); /* 24, room for the rounded ends */
+/* Liquid glass, shared by the link pill, the menu button and the panel:
+   a translucent tint that blurs and lifts the saturation of whatever
+   scrolls behind, a thin bright rim, a highlight along the top edge and a
+   soft shadow. Falls back to the solid page colour without blur. */
+.page-nav-list,
+.page-nav-toggle {
   border: 1px solid rgb(255 255 255 / 55%);
-  border-radius: 999px;
   background-color: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
@@ -250,23 +293,23 @@ button.avatar {
     inset 0 -1px 0 rgb(0 0 0 / 4%),         /* faint shade on the bottom edge */
     0 8px 32px rgb(0 0 0 / 10%),            /* float */
     0 1px 2px rgb(0 0 0 / 6%);              /* contact shadow */
+}
+
+.page-nav-list {
+  display: flex;
+  column-gap: var(--space-6);    /* 40 between items */
+  padding-inline: var(--space-4); /* 24, room for the rounded ends */
+  border-radius: 999px;
   list-style: none;
   white-space: nowrap;
 }
 
-/* Small screens: tighter gaps either side of Experience (24, not 40) so
-   the pill and call button fit a 375 phone. Larger screens keep 40. */
-@media (max-width: 30em) {
-  .page-nav-list {
-    column-gap: var(--space-4);
-  }
-}
-
 @media (prefers-color-scheme: dark) {
-  /* Dark mode: the pill stays white glass with dark text. The tint goes
-     up to 85%, since 60% white over a dark page reads as muddy grey, and
-     the colour roles inside it switch back to their light values. */
-  .page-nav-list {
+  /* Dark mode: the glass stays white with dark text. The tint goes up to
+     85%, since 60% white over a dark page reads as muddy grey, and the
+     colour roles inside switch back to their light values. */
+  .page-nav-list,
+  .page-nav-toggle {
     --glass-bg: rgb(255 255 255 / 85%);
     --color-text: var(--type-light-body);
     --color-title: var(--type-light-titles);
@@ -281,9 +324,132 @@ button.avatar {
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .page-nav-list {
+  .page-nav-list,
+  .page-nav-toggle {
     background-color: var(--color-bg);
     border-color: var(--color-border);
+  }
+}
+
+/* Menu button: a 46 glass circle with two bars that cross into an X when
+   the panel is open. Hidden on wider screens. */
+.page-nav-toggle {
+  position: relative;
+  flex: none;
+  width: calc(var(--target-size) + 2px);
+  border-radius: 50%;
+  color: var(--color-title);
+  cursor: pointer;
+}
+
+.page-nav-toggle[hidden] {
+  display: none;
+}
+
+.page-nav-toggle-bars::before,
+.page-nav-toggle-bars::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: currentColor;
+  transition: transform var(--duration) var(--ease);
+}
+
+.page-nav-toggle-bars::before {
+  transform: translate(-50%, calc(-50% - 3px));
+}
+
+.page-nav-toggle-bars::after {
+  transform: translate(-50%, calc(-50% + 3px));
+}
+
+.page-nav-toggle[aria-expanded="true"] .page-nav-toggle-bars::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.page-nav-toggle[aria-expanded="true"] .page-nav-toggle-bars::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@media (max-width: 30em) {
+  /* The bar spans the screen inside the page margins: menu button at the
+     far left, Call at the far right. */
+  .page-nav.is-collapsible {
+    left: var(--grid-margin);
+    right: var(--grid-margin);
+    transform: none;
+    max-width: none;
+    justify-content: space-between;
+  }
+
+  /* WhatsApp and Call sit together at the right, 4 apart. */
+  .page-nav.is-collapsible .page-nav-whatsapp {
+    margin-left: auto;
+  }
+
+  .page-nav.is-collapsible .page-nav-whatsapp + .page-nav-call {
+    margin-left: 0;
+  }
+
+  /* The links become a panel above the menu button, anchored at its
+     bottom-left and growing up and to the right. Hidden (and out of the
+     tab order) until opened. */
+  .page-nav.is-collapsible .page-nav-list {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + var(--space-1)); /* 8 above the button */
+    flex-direction: column;
+    min-width: 11rem;
+    padding: var(--space-1);       /* 8 */
+    border-radius: 22px;
+    transform-origin: bottom left;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.85);
+    transition: opacity var(--duration) var(--ease),
+                transform 240ms var(--ease),
+                visibility 0s linear 240ms;
+  }
+
+  .page-nav.is-open .page-nav-list {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity var(--duration) var(--ease),
+                transform 240ms var(--ease),
+                visibility 0s;
+  }
+
+  .page-nav.is-collapsible .page-nav-link {
+    width: 100%;
+    padding-inline: var(--space-3); /* 16 */
+  }
+
+  /* The open panel floats higher than the bar: a wide soft spread lifts
+     it off the page and a tight one defines its edge. Light enough to
+     read as glass, not a dark box. */
+  .page-nav.is-collapsible .page-nav-list {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 70%),
+      inset 0 -1px 0 rgb(0 0 0 / 4%),
+      0 16px 48px rgb(0 0 0 / 14%),
+      0 4px 12px rgb(0 0 0 / 8%),
+      0 1px 2px rgb(0 0 0 / 6%);
+  }
+}
+
+@media (max-width: 30em) and (prefers-color-scheme: dark) {
+  .page-nav.is-collapsible .page-nav-list {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 70%),
+      inset 0 -1px 0 rgb(0 0 0 / 4%),
+      0 16px 48px rgb(0 0 0 / 55%),
+      0 4px 12px rgb(0 0 0 / 35%),
+      0 1px 2px rgb(0 0 0 / 30%);
   }
 }
 
@@ -311,13 +477,34 @@ button.avatar {
   background-color: #0010d6;     /* a step deeper, white on it 10.3:1 */
 }
 
-/* Narrow screens: just the glyph in a circle. The label is hidden on
-   screen but still read, so the link is still announced as "Call". */
+/* WhatsApp: the Call pill in green, shown only when the nav is collapsed.
+   WhatsApp's own #25d366 can't carry white text (2.0:1), so a deeper
+   green that still reads as WhatsApp: white on it 5.1:1. No new-tab
+   mark here: the pill is a button, not a link in text. */
+.page-nav-whatsapp {
+  background-color: #00803a;
+  box-shadow: 0 8px 32px rgb(0 128 58 / 25%), 0 1px 2px rgb(0 0 0 / 10%);
+}
+
+.page-nav-whatsapp:hover {
+  background-color: #006b30;     /* a step deeper, white on it 6.6:1 */
+}
+
+.page-nav-whatsapp[hidden] {
+  display: none;
+}
+
+.page-nav a.page-nav-whatsapp[target]::after {
+  content: none;
+}
+
+/* Collapsed nav (480 and narrower): WhatsApp and Call drop to glyph-only
+   circles, the menu button's size. Their labels stay for screen
+   readers, so each is still announced by name. */
 @media (max-width: 30em) {
   .page-nav-call {
     justify-content: center;
     width: calc(var(--target-size) + 2px);
-    aspect-ratio: 1;               /* a circle, the pill's height */
     padding-inline: 0;
   }
 
@@ -343,7 +530,11 @@ button.avatar {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-nav-call {
+  .page-nav-call,
+  .page-nav-toggle-bars::before,
+  .page-nav-toggle-bars::after,
+  .page-nav.is-collapsible .page-nav-list,
+  .page-nav.is-open .page-nav-list {
     transition: none;
   }
 }
@@ -623,6 +814,25 @@ a.app-icon:hover {
 .icon-linkedin {
   -webkit-mask-image: url("../assets/linkedin.svg");
           mask-image: url("../assets/linkedin.svg");
+}
+
+/* External links: the "open in new window" mark, a square with an arrow
+   leaving its corner, sized like a capital letter: Inter's cap height
+   (0.73em), standing on the baseline, strokes close to the type's own
+   weight. Drawn in the link's colour, a touch lighter. Inline-block, so
+   the underline stops before it. The words "(opens in new tab)" are in
+   the markup for screen readers. */
+a[target="_blank"]:not(.app-icon)::after {
+  content: "";
+  display: inline-block;
+  width: 0.73em;
+  height: 0.73em;
+  margin-left: 0.25em;
+  vertical-align: baseline;
+  background-color: currentColor;
+  opacity: 0.8;
+  -webkit-mask: url("../assets/external.svg") center / contain no-repeat;
+          mask: url("../assets/external.svg") center / contain no-repeat;
 }
 
 /* Brand marks live as files in assets/ and are masked, not drawn,

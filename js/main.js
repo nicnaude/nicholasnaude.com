@@ -37,7 +37,7 @@ function initPageNav() {
     }
     links.forEach((link) => {
       const on = link.getAttribute("href") === "#" + current.id;
-      if (on) link.setAttribute("aria-current", "true");
+      if (on) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
   }
@@ -56,6 +56,57 @@ function initPageNav() {
   window.addEventListener("resize", update);
 }
 
+/* Narrow screens: the section links collapse behind a menu button that
+   opens them as a small panel. A link, a tap outside, or Escape closes
+   it; Escape also returns focus to the button. Without JS the links stay
+   a pill, since .is-collapsible is only added here. */
+function initNavMenu() {
+  const nav = document.querySelector(".page-nav");
+  const toggle = nav?.querySelector(".page-nav-toggle");
+  const list = nav?.querySelector(".page-nav-list");
+  if (!nav || !toggle || !list) return;
+
+  const narrow = matchMedia("(max-width: 30em)");
+
+  function setOpen(open) {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  const whatsapp = nav.querySelector(".page-nav-whatsapp");
+
+  function sync() {
+    toggle.hidden = !narrow.matches;
+    if (whatsapp) whatsapp.hidden = !narrow.matches;
+    nav.classList.toggle("is-collapsible", narrow.matches);
+    if (!narrow.matches) setOpen(false);
+  }
+
+  toggle.addEventListener("click", () => {
+    setOpen(!nav.classList.contains("is-open"));
+  });
+
+  list.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (nav.classList.contains("is-open") && !nav.contains(event.target)) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  narrow.addEventListener("change", sync);
+  sync();
+}
+
+initNavMenu();
+
 /* Always open at the top: no jump to a #section left in the address by
    a nav click, and no restoring the last scroll position on reload. */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -64,13 +115,15 @@ if (location.hash) {
 }
 window.scrollTo({ top: 0, behavior: "instant" });
 
-/* Opens the photo in the lightbox; any click on it closes it again. */
+/* Opens the photo in the lightbox. The close button, any click, or
+   Escape (native) closes it again. */
 function initLightbox() {
   const trigger = document.querySelector("button.avatar");
   const dialog = document.querySelector(".lightbox");
   if (!trigger || !dialog || typeof dialog.showModal !== "function") return;
 
   trigger.addEventListener("click", () => dialog.showModal());
+  // The close button and any click on the backdrop or photo all close it.
   dialog.addEventListener("click", () => dialog.close());
 }
 
