@@ -410,6 +410,13 @@ a.app-icon:hover {
   letter-spacing: -0.01em;
 }
 
+/* One line of body copy between the heading and the rows. */
+.contact-intro {
+  margin-top: var(--space-3);    /* 16 below the heading */
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
 .contact-list {
   list-style: none;
   margin-top: var(--space-3);    /* 16 to the first row */
