@@ -179,26 +179,27 @@ button.avatar {
   top: 0;
   z-index: 10;
   margin-top: var(--space-6);    /* 40 below the header */
-  background-color: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .page-nav {
-    background-color: var(--color-bg);
-  }
-}
-
-/* The bar runs full width so text never shows beside it; the hairlines
-   and links keep to the measure. */
+/* The glass, the hairlines and the links all keep to the measure: the
+   bar is exactly as wide as the text column, nothing beyond it. */
 .page-nav > .page-nav-list {
   grid-column: var(--measure-start) / span var(--measure-span);
   border-block: 1px solid var(--color-border);
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--space-6);    /* 40 between items */
+  padding-inline: var(--space-1); /* 8 inside the bar, left and right */
   list-style: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .page-nav > .page-nav-list {
+    background-color: var(--color-bg);
+  }
 }
 
 .page-nav-link {
