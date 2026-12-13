@@ -264,13 +264,8 @@ button.avatar {
   list-style: none;
 }
 
-/* Each role: text on the left, the icon at the far right, its top level
-   with the top of the job title. */
+/* Each role: the icon on top, then title, company, dates and paragraph. */
 .job {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--app-icon-size);
-  column-gap: var(--space-4);    /* 24 between text and icon */
-  align-items: start;
   padding-bottom: var(--space-5); /* 32 above the hairline */
   border-bottom: 1px solid var(--color-border); /* same hairline as the contact rows */
 }
@@ -280,19 +275,14 @@ button.avatar {
   border-bottom: 0;
 }
 
-.job > :not(.app-icon) {
-  grid-column: 1;
-}
-
 .job-desc {
   margin-top: var(--space-1);    /* 8 below the dates */
 }
 
-/* 48px app icon. Corner radius follows the app icon ratio, about 22% of
-   the side. */
+/* 48px app icon above each role. Corner radius follows the app icon
+   ratio, about 22% of the side. */
 .app-icon {
-  grid-column: 2;
-  grid-row: 1 / span 4;          /* title, company, dates, paragraph */
+  margin-bottom: var(--space-3); /* 16 above the title */
   width: var(--app-icon-size);
   height: var(--app-icon-size);
   border-radius: calc(var(--app-icon-size) * 0.225);
