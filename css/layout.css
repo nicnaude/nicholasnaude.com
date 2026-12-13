@@ -28,6 +28,6 @@
 }
 
 .content-wrapper {
-  padding-top: var(--space-6);   /* 40 below the nav, matching the 40 above it */
+  padding-top: var(--space-8);   /* 64 below the header */
   padding-bottom: var(--space-8); /* 64 above the contact section */
 }

@@ -9,8 +9,7 @@
 
 html {
   color-scheme: light dark;
-  /* Anchors land 40 below the sticky nav (44 links + 2 hairlines). */
-  scroll-padding-top: calc(var(--target-size) + 2px + var(--space-6));
+  scroll-padding-top: var(--space-6); /* anchors land 40 below the top */
   -webkit-text-size-adjust: 100%;
 }
 
