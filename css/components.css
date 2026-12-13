@@ -251,25 +251,43 @@ button.avatar {
 }
 
 /* ---------- Page nav ----------
-   Floats at the bottom of the screen, centred: a glass pill of section
-   links, then a blue Call pill 4 to its right, both 46 tall (44 plus 1px
+   Floats at the bottom of the screen, as wide as the text column: a glass
+   pill of section links at the far left; a green WhatsApp pill and a blue
+   Email pill at the far right, 4 apart. All 46 tall (44 plus 1px
    edges). The section in view is marked aria-current by JS and set bold
    with a solid underline. Clears the home indicator via the safe area.
 
    480 and narrower: the links collapse behind a round glass menu button
-   with a two-line icon; Call stays as it is. The button opens the links
+   with a two-line icon, and WhatsApp and Call shrink to glyph circles. The button opens the links
    as a small glass panel that grows up and to the right from its
    bottom-left corner. */
 .page-nav {
   position: fixed;
-  left: 50%;
+  left: 0;
+  right: 0;
   bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px)); /* 24 up */
   z-index: 10;
-  transform: translateX(-50%);
-  max-width: calc(100vw - 2 * var(--grid-margin));
+  pointer-events: none;          /* the empty middle of the bar lets clicks through */
+}
+
+/* The bar sits on the same grid columns as the text, so its ends line up
+   with the content at every width. */
+.page-nav-bar {
+  position: relative;            /* anchors the open menu panel */
+  grid-column: var(--measure-start) / span var(--measure-span);
   display: flex;
   align-items: stretch;          /* every pill takes the same height */
   gap: var(--base-half);         /* 4 between pills */
+}
+
+.page-nav-bar > * {
+  pointer-events: auto;
+}
+
+/* Links (or the menu button) at the far left; WhatsApp and the contact
+   pill together at the far right, 4 apart. */
+.page-nav-whatsapp {
+  margin-left: auto;
 }
 
 /* Block-level items, so no inline line box adds space under the links:
@@ -376,25 +394,6 @@ button.avatar {
 }
 
 @media (max-width: 30em) {
-  /* The bar spans the screen inside the page margins: menu button at the
-     far left, Call at the far right. */
-  .page-nav.is-collapsible {
-    left: var(--grid-margin);
-    right: var(--grid-margin);
-    transform: none;
-    max-width: none;
-    justify-content: space-between;
-  }
-
-  /* WhatsApp and Call sit together at the right, 4 apart. */
-  .page-nav.is-collapsible .page-nav-whatsapp {
-    margin-left: auto;
-  }
-
-  .page-nav.is-collapsible .page-nav-whatsapp + .page-nav-call {
-    margin-left: 0;
-  }
-
   /* The links become a panel above the menu button, anchored at its
      bottom-left and growing up and to the right. Hidden (and out of the
      tab order) until opened. */
@@ -477,7 +476,7 @@ button.avatar {
   background-color: #0010d6;     /* a step deeper, white on it 10.3:1 */
 }
 
-/* WhatsApp: the Call pill in green, shown only when the nav is collapsed.
+/* WhatsApp: the Call pill in green, to the left of Email (or Call).
    WhatsApp's own #25d366 can't carry white text (2.0:1), so a deeper
    green that still reads as WhatsApp: white on it 5.1:1. No new-tab
    mark here: the pill is a button, not a link in text. */
@@ -488,10 +487,6 @@ button.avatar {
 
 .page-nav-whatsapp:hover {
   background-color: #006b30;     /* a step deeper, white on it 6.6:1 */
-}
-
-.page-nav-whatsapp[hidden] {
-  display: none;
 }
 
 /* Full nav: Email. Collapsed nav (480 and narrower): Call. */
@@ -808,8 +803,8 @@ a.app-icon:hover {
 }
 
 .icon-email {
-  -webkit-mask-image: url("../assets/envelope.svg");
-          mask-image: url("../assets/envelope.svg");
+  -webkit-mask-image: url("../assets/envelope.svg?v=2");
+          mask-image: url("../assets/envelope.svg?v=2");
 }
 
 .icon-whatsapp {

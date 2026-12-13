@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="assets/favicon@2x.png">
     <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/instrument-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/main.css?v=20261215b">
+    <link rel="stylesheet" href="css/main.css?v=20261215e">
 </head>
 <body>
 
@@ -24,7 +24,8 @@
     <div class="page-fade" aria-hidden="true"></div>
 
     <!-- Floating pill, fixed to the bottom of the screen. -->
-    <nav class="page-nav" aria-label="Sections">
+    <nav class="page-nav container" aria-label="Sections">
+      <div class="page-nav-bar">
         <!-- Narrow screens only: opens the list below as a small panel. -->
         <button class="page-nav-toggle" type="button" aria-expanded="false" aria-controls="page-nav-menu" aria-label="Menu" hidden>
             <span class="page-nav-toggle-bars" aria-hidden="true"></span>
@@ -34,8 +35,8 @@
             <li><a class="page-nav-link" href="#experience">Experience</a></li>
             <li><a class="page-nav-link" href="#contact">Contact</a></li>
         </ul>
-        <!-- Collapsed nav only: WhatsApp beside Call. -->
-        <a class="page-nav-call page-nav-whatsapp" href="https://wa.me/31682019982" target="_blank" rel="noopener" hidden>
+        <!-- WhatsApp, to the left of Email (or Call on narrow screens). -->
+        <a class="page-nav-call page-nav-whatsapp" href="https://wa.me/31682019982" target="_blank" rel="noopener">
             <span class="icon icon-mask icon-whatsapp" aria-hidden="true"></span>
             <span class="page-nav-call-label">WhatsApp</span><span class="visually-hidden"> (opens in new tab)</span>
         </a>
@@ -49,6 +50,7 @@
             <span class="icon icon-mask icon-phone" aria-hidden="true"></span>
             <span class="page-nav-call-label">Call</span>
         </a>
+      </div>
     </nav>
 
     <main>
@@ -110,6 +112,6 @@
 
     <div id="footer-container"></div>
 
-    <script src="js/main.js?v=20261215b"></script>
+    <script src="js/main.js?v=20261215e"></script>
 </body>
 </html>

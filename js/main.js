@@ -73,11 +73,8 @@ function initNavMenu() {
     toggle.setAttribute("aria-expanded", String(open));
   }
 
-  const whatsapp = nav.querySelector(".page-nav-whatsapp");
-
   function sync() {
     toggle.hidden = !narrow.matches;
-    if (whatsapp) whatsapp.hidden = !narrow.matches;
     nav.classList.toggle("is-collapsible", narrow.matches);
     if (!narrow.matches) setOpen(false);
   }
