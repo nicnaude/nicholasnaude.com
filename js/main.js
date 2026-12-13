@@ -124,6 +124,37 @@ function initLightbox() {
   dialog.addEventListener("click", () => dialog.close());
 }
 
+/* Copy buttons in the contact list: copies the value, shows a checkmark
+   for 1.6s and announces "Copied" through a live region. Hidden where
+   the Clipboard API isn't available (an insecure origin). */
+function initCopyButtons() {
+  const buttons = document.querySelectorAll(".copy-button");
+  const status = document.getElementById("copy-status");
+
+  if (!navigator.clipboard?.writeText) {
+    buttons.forEach((button) => (button.hidden = true));
+    return;
+  }
+
+  buttons.forEach((button) => {
+    let timer;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+      } catch {
+        return;
+      }
+      button.classList.add("is-copied");
+      if (status) status.textContent = "Copied";
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        button.classList.remove("is-copied");
+        if (status) status.textContent = "";
+      }, 1600);
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   await Promise.all([
     loadComponent("header.html", "header-container"),
@@ -131,4 +162,5 @@ document.addEventListener("DOMContentLoaded", async () => {
   ]);
   initPageNav();
   initLightbox();
+  initCopyButtons();
 });

@@ -489,14 +489,14 @@ button.avatar {
   background-color: #006b30;     /* a step deeper, white on it 6.6:1 */
 }
 
-/* Full nav: Email. Collapsed nav (479 and narrower): Call. */
-@media (min-width: 30em) {
+/* Desktop (1024 and up): Email. Phone and tablet: Call. */
+@media (min-width: 64em) {
   .page-nav-phone {
     display: none;
   }
 }
 
-@media (max-width: 29.9375em) {
+@media (max-width: 63.9375em) {
   .page-nav-email {
     display: none;
   }
@@ -791,8 +791,54 @@ a.app-icon:hover {
   text-decoration-color: currentColor;
 }
 
+/* Copy: a quiet glyph after each value, in the muted grey, darkening on
+   hover. 32 square, so it's an easy target without crowding the row;
+   the negative margin brings the glyph 8 from the text. Turns into a
+   checkmark for a moment once copied. */
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--space-5);         /* 32 */
+  height: var(--space-5);
+  margin-block: calc(-1 * var(--space-1)); /* keep the row height */
+  margin-left: calc(-1 * var(--space-1) - var(--base-half)); /* -12: glyph 8 from the text */
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color var(--duration) var(--ease),
+              background-color var(--duration) var(--ease);
+}
+
+.copy-button:hover,
+.copy-button:focus-visible {
+  color: var(--color-title);
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.copy-button[hidden] {
+  display: none;
+}
+
+.copy-button .icon {
+  --icon-size: var(--base-x2);   /* 16 */
+}
+
+.copy-button.is-copied {
+  color: var(--color-title);
+}
+
+.copy-button.is-copied .icon-copy {
+  -webkit-mask-image: url("../assets/check.svg");
+          mask-image: url("../assets/check.svg");
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .contact-link {
+  .contact-link,
+  .copy-button {
     transition: none;
   }
 }
@@ -810,6 +856,11 @@ a.app-icon:hover {
 .icon-whatsapp {
   -webkit-mask-image: url("../assets/whatsapp.svg");
           mask-image: url("../assets/whatsapp.svg");
+}
+
+.icon-copy {
+  -webkit-mask-image: url("../assets/copy.svg");
+          mask-image: url("../assets/copy.svg");
 }
 
 .icon-linkedin {
