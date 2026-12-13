@@ -6,9 +6,15 @@
     <title>Nicholas Naude - Senior Product Designer</title>
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme: dark)">
+    <!-- PNG first as the fallback; browsers that support SVG favicons use the
+         later SVG. The PNG has a solid white background, so it also serves as
+         the home screen icon on iPhone and iPad. -->
+    <link rel="icon" href="assets/favicon@2x.png" type="image/png" sizes="440x440">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/favicon@2x.png">
     <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/instrument-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/main.css?v=20261214w">
+    <link rel="stylesheet" href="css/main.css?v=20261214z">
 </head>
 <body>
 
@@ -104,6 +110,6 @@
 
     <div id="footer-container"></div>
 
-    <script src="js/main.js?v=20261214w"></script>
+    <script src="js/main.js?v=20261214z"></script>
 </body>
 </html>
