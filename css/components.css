@@ -257,7 +257,7 @@ button.avatar {
    edges). The section in view is marked aria-current by JS and set bold
    with a solid underline. Clears the home indicator via the safe area.
 
-   480 and narrower: the links collapse behind a round glass menu button
+   479 and narrower: the links collapse behind a round glass menu button
    with a two-line icon, and WhatsApp and Call shrink to glyph circles. The button opens the links
    as a small glass panel that grows up and to the right from its
    bottom-left corner. */
@@ -393,7 +393,7 @@ button.avatar {
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-@media (max-width: 30em) {
+@media (max-width: 29.9375em) {
   /* The links become a panel above the menu button, anchored at its
      bottom-left and growing up and to the right. Hidden (and out of the
      tab order) until opened. */
@@ -441,7 +441,7 @@ button.avatar {
   }
 }
 
-@media (max-width: 30em) and (prefers-color-scheme: dark) {
+@media (max-width: 29.9375em) and (prefers-color-scheme: dark) {
   .page-nav.is-collapsible .page-nav-list {
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 70%),
@@ -489,14 +489,14 @@ button.avatar {
   background-color: #006b30;     /* a step deeper, white on it 6.6:1 */
 }
 
-/* Full nav: Email. Collapsed nav (480 and narrower): Call. */
-@media (min-width: 30.0625em) {
+/* Full nav: Email. Collapsed nav (479 and narrower): Call. */
+@media (min-width: 30em) {
   .page-nav-phone {
     display: none;
   }
 }
 
-@media (max-width: 30em) {
+@media (max-width: 29.9375em) {
   .page-nav-email {
     display: none;
   }
@@ -506,10 +506,10 @@ button.avatar {
   content: none;
 }
 
-/* Collapsed nav (480 and narrower): WhatsApp and Call drop to glyph-only
-   circles, the menu button's size. Their labels stay for screen
-   readers, so each is still announced by name. */
-@media (max-width: 30em) {
+/* Mobile and tablet (1023 and narrower): WhatsApp and Email (or Call)
+   drop to glyph-only circles, the menu button's size. Their labels stay
+   for screen readers, so each is still announced by name. */
+@media (max-width: 63.9375em) {
   .page-nav-call {
     justify-content: center;
     width: calc(var(--target-size) + 2px);

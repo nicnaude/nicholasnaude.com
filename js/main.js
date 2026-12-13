@@ -66,7 +66,7 @@ function initNavMenu() {
   const list = nav?.querySelector(".page-nav-list");
   if (!nav || !toggle || !list) return;
 
-  const narrow = matchMedia("(max-width: 30em)");
+  const narrow = matchMedia("(max-width: 29.9375em)");
 
   function setOpen(open) {
     nav.classList.toggle("is-open", open);
