@@ -172,6 +172,42 @@ button.avatar {
   text-wrap: balance;            /* a paragraph, so set here: base gives p "pretty" */
 }
 
+/* ---------- Bottom fade ----------
+   A band along the bottom of the screen, behind the nav: content scrolling
+   into it blurs more and fades towards the page colour the lower it goes.
+   Two blur layers, the second masked to start lower and blur harder, so
+   the blur ramps up rather than starting at a hard line.
+   Never takes clicks. */
+.page-fade {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 9;                    /* under the nav's 10 */
+  height: calc(var(--space-10) + env(safe-area-inset-bottom, 0px)); /* 96 */
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--color-bg) 85%);
+}
+
+.page-fade::before,
+.page-fade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.page-fade::before {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%);
+          mask-image: linear-gradient(to bottom, transparent, #000 40%);
+}
+
+.page-fade::after {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 35%, #000 85%);
+          mask-image: linear-gradient(to bottom, transparent 35%, #000 85%);
+}
+
 /* ---------- Page nav ----------
    A pill floating at the bottom of the screen, centred and as wide as its
    links, with a round black call button 4 to its right. Same height and type as before: 44 links between 1px edges. The
@@ -227,11 +263,18 @@ button.avatar {
 }
 
 @media (prefers-color-scheme: dark) {
+  /* Dark mode: the pill stays white glass with dark text. The tint goes
+     up to 85%, since 60% white over a dark page reads as muddy grey, and
+     the colour roles inside it switch back to their light values. */
   .page-nav-list {
-    border-color: rgb(255 255 255 / 12%);
+    --glass-bg: rgb(255 255 255 / 85%);
+    --color-text: var(--type-light-body);
+    --color-title: var(--type-light-titles);
+    --color-link: var(--type-light-link);
+    color-scheme: light;
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 14%),
-      inset 0 -1px 0 rgb(0 0 0 / 30%),
+      inset 0 1px 0 rgb(255 255 255 / 70%),
+      inset 0 -1px 0 rgb(0 0 0 / 4%),
       0 8px 32px rgb(0 0 0 / 45%),
       0 1px 2px rgb(0 0 0 / 30%);
   }
@@ -244,9 +287,9 @@ button.avatar {
   }
 }
 
-/* Call: a black pill the nav's height (44 + 1px edges), white phone
-   glyph and "Call", the whole pill one tel: link. Flipped to white with
-   black content in dark mode, so it doesn't vanish into the page. */
+/* Call: a blue pill the nav's height (44 + 1px edges), white phone glyph
+   and "Call", the whole pill one tel: link. The light-mode link blue in
+   both themes: dark mode's lighter link blue can't carry white text. */
 .page-nav-call {
   display: flex;
   align-items: center;
@@ -258,14 +301,14 @@ button.avatar {
   font-size: var(--text-link);   /* 16, as the nav links */
   text-decoration: none;
   white-space: nowrap;
-  background-color: #000000;
+  background-color: var(--type-light-link); /* #0013ff, the link hover blue; white on it 8.3:1 */
   color: #ffffff;
-  box-shadow: 0 8px 32px rgb(0 0 0 / 18%), 0 1px 2px rgb(0 0 0 / 10%);
+  box-shadow: 0 8px 32px rgb(0 19 255 / 25%), 0 1px 2px rgb(0 0 0 / 10%);
   transition: background-color var(--duration) var(--ease);
 }
 
 .page-nav-call:hover {
-  background-color: #2a2a2a;
+  background-color: #0010d6;     /* a step deeper, white on it 10.3:1 */
 }
 
 /* Narrow screens: just the glyph in a circle. The label is hidden on
@@ -295,13 +338,7 @@ button.avatar {
 
 @media (prefers-color-scheme: dark) {
   .page-nav-call {
-    background-color: #ffffff;
-    color: #000000;
     box-shadow: 0 8px 32px rgb(0 0 0 / 45%), 0 1px 2px rgb(0 0 0 / 30%);
-  }
-
-  .page-nav-call:hover {
-    background-color: #dcdcdc;
   }
 }
 
@@ -492,7 +529,7 @@ a.app-icon:hover {
 
 /* ---------- Footer ----------
    A solid rule above the heading, an intro line, then one row per
-   channel: icon, "Label:", value. The value is the link. 64 above (from
+   channel: icon, then the link. 64 above (from
    the content wrapper), 64 to the copyright. */
 /* 64 below the copyright, plus room for the floating nav (46 tall, 24
    up from the bottom) so it never covers the last line. */
@@ -525,13 +562,13 @@ a.app-icon:hover {
   margin-bottom: var(--space-8); /* 64 above the copyright */
 }
 
-/* Icon, label, value on one line, 8 apart. The value can still wrap
+/* Icon and link on one line, 12 apart. The value can still wrap
    (a long address) without pushing the row wider than the column. */
 .contact-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  column-gap: var(--space-1);    /* 8 between icon, label and value */
+  column-gap: calc(var(--space-1) + var(--base-half));    /* 12 between icon and link */
   padding-block: var(--space-3); /* 16 above and below each row */
   font-size: var(--text-link);   /* 16 */
   color: var(--color-text);
@@ -539,13 +576,8 @@ a.app-icon:hover {
 
 /* Black in light mode, white in dark: the title colour, like the labels. */
 .contact-icon {
-  --icon-size: var(--base-x2);   /* 16 */
+  --icon-size: var(--base-x3);   /* 24 */
   flex: none;
-  color: var(--color-title);
-}
-
-.contact-key {
-  font-weight: var(--weight-medium);
   color: var(--color-title);
 }
 
