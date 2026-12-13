@@ -12,16 +12,21 @@
   gap: var(--space-3);
 }
 
+/* From 48em the three lines sit beside the photo. Their block (about 70)
+   is close to the photo's 64, so centring lines both edges up. */
 @media (min-width: 48em) {
   .site-identity {
     flex-direction: row;
+    align-items: center;
   }
 }
 
+/* No gaps between the lines: their line heights set one even rhythm.
+   Set in the display face, so the masthead matches the titles. */
 .identity-text {
+  font-family: var(--font-display);
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -41,21 +46,26 @@
   object-fit: cover;
 }
 
+/* Masthead: three quiet steps, 20 / 16 / 14. The name leads by weight
+   more than size, so it sits under the section titles, not over them. */
 .logo {
-  font-size: var(--text-lg);
-  font-weight: var(--weight-regular);
-  margin-bottom: calc(var(--base-half) - var(--space-1)); /* 4 to the title: the stack's 8, less 4 */
+  font-size: var(--text-name);   /* 20 */
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .title {
-  font-size: var(--text-lg);
-  font-weight: var(--weight-bold);
+  font-size: var(--text-link);   /* 16 */
+  font-weight: var(--weight-regular);
+  line-height: 1.45;
+  color: var(--color-text);
 }
 
 .location {
-  font-size: var(--text-sm);
+  font-size: var(--text-sm);     /* 14 */
+  line-height: 1.45;
   color: var(--color-muted);
-  line-height: var(--leading-tight);
 }
 
 .menu-toggle {
@@ -94,13 +104,17 @@
 /* ---------- Body copy ---------- */
 /* The opening line is set as display type: larger, medium rather than
    bold, tight leading and tracking, balanced across its lines. */
+/* Opens the About section. */
+.content-wrapper .intro-heading {
+  margin-bottom: var(--space-6);  /* 40 to the copy */
+}
+
 .intro-heading {
-  margin-top: var(--space-3);     /* 16, plus the stack's 8 = 24 below the location */
   font-family: var(--font-display);
   font-size: var(--text-display);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-regular);
   line-height: 1.1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--color-title);
 }
 
@@ -178,17 +192,16 @@
   margin-top: var(--space-8);    /* 64 below the copy */
 }
 
-/* Set in the intro's display face, one step down: same family, same
-   tight tracking, so the page reads as one typographic voice. No rule,
-   no colour change; size and spacing carry the hierarchy. */
+/* The intro's display face, one step down, a touch firmer, under a
+   solid rule. */
 .experience-heading {
-  padding-top: var(--space-4);   /* 24 below the rule, as on Get in touch */
+  padding-top: var(--space-4);   /* 24 below the rule, as on Contact */
   border-top: 1px solid var(--color-title);
   font-family: var(--font-display);
   font-size: var(--text-lg);     /* 24 */
   font-weight: var(--weight-medium);
-  line-height: var(--leading-tight);
-  letter-spacing: -0.015em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   margin-bottom: var(--space-4); /* 24 to the first role */
 }
 
@@ -223,11 +236,11 @@
   margin-top: var(--space-1);    /* 8 below the dates */
 }
 
-/* 40px app icon. Corner radius follows the app icon ratio, about 22% of
+/* 48px app icon. Corner radius follows the app icon ratio, about 22% of
    the side. */
 .app-icon {
   grid-column: 2;
-  grid-row: 1 / span 4;
+  grid-row: 1 / span 5;          /* title, company, dates, two paragraphs */
   width: var(--app-icon-size);
   height: var(--app-icon-size);
   border-radius: calc(var(--app-icon-size) * 0.225);
@@ -235,17 +248,33 @@
   background-color: var(--color-surface);
 }
 
-.app-icon--urban-sports-club { background-color: var(--icon-urban-sports-club); }
-.app-icon--corsearch         { background-color: var(--icon-corsearch); }
-.app-icon--equiti            { background-color: var(--icon-equiti); }
-.app-icon--oanda             { background-color: var(--icon-oanda); }
-.app-icon--intudigital       { background-color: var(--icon-intudigital); }
+/* A faint edge, as on app icons, so a logo on white still reads as a
+   shape against the page. Outside the box, so the image can't cover it. */
+.app-icon {
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 8%);
+}
 
-/* Dark: a faint inner ring, so the black icon doesn't vanish into the
-   near-black page. */
 @media (prefers-color-scheme: dark) {
   .app-icon {
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 14%);
+  }
+}
+
+/* Linked icons repeat the company link for pointer users only: out of
+   the tab order and hidden from screen readers, so nothing is announced
+   twice. A soft dim on hover. */
+a.app-icon {
+  display: block;
+  transition: opacity var(--duration) var(--ease);
+}
+
+a.app-icon:hover {
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.app-icon {
+    transition: none;
   }
 }
 
@@ -256,6 +285,7 @@
 }
 
 .job-title {
+  font-family: var(--font-display);
   font-weight: var(--weight-bold);
   line-height: var(--leading-body);
 }
@@ -289,6 +319,7 @@
 }
 
 .job-meta {
+  margin-top: var(--base-half);  /* 4 below the company */
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
@@ -320,8 +351,8 @@
   font-family: var(--font-display);
   font-size: var(--text-lg);     /* 24 */
   font-weight: var(--weight-medium);
-  line-height: var(--leading-tight);
-  letter-spacing: -0.015em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .contact-list {

@@ -45,12 +45,18 @@ function initPageNav() {
   window.addEventListener("resize", update);
 }
 
+/* Always open at the top: no jump to a #section left in the address by
+   a nav click, and no restoring the last scroll position on reload. */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash) {
+  history.replaceState(null, "", location.pathname + location.search);
+}
+window.scrollTo({ top: 0, behavior: "instant" });
+
 document.addEventListener("DOMContentLoaded", async () => {
   await Promise.all([
     loadComponent("header.html", "header-container"),
     loadComponent("footer.html", "footer-container"),
   ]);
   initPageNav();
-  // The footer arrives after load, so honour a #contact link now it exists.
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 });

@@ -33,13 +33,15 @@
     U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* Inter Tight, the display cut of Inter with tighter default spacing, for
-   the intro headline only. Same licence (assets/fonts/OFL.txt). */
+/* Instrument Sans, self hosted, SIL Open Font License 1.1
+   (assets/fonts/instrument-sans-OFL.txt). Display face for the headline
+   and section titles; variable on weight (400 to 700) and width. */
 
 @font-face {
-  font-family: "Inter Tight";
-  src: url("../assets/fonts/inter-tight-latin-var.woff2") format("woff2-variations");
-  font-weight: 100 900;
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/instrument-sans-latin-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
@@ -48,14 +50,15 @@
 }
 
 @font-face {
-  font-family: "Inter Tight";
-  src: url("../assets/fonts/inter-tight-latin-ext-var.woff2") format("woff2-variations");
-  font-weight: 100 900;
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/instrument-sans-latin-ext-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
     U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* ---------- Primitives: the design system, verbatim ---------- */
@@ -102,13 +105,6 @@
   --color-visited: var(--type-light-visited);/* 8.4:1  on bg */
   --color-accent: var(--brand-accent);       /* 10.8:1 on bg */
 
-  /* Company icon colours, one per role, until real logos go in. */
-  --icon-urban-sports-club: #000000;
-  --icon-corsearch: #7a1f2b;    /* maroon */
-  --icon-equiti: #0f7c80;       /* teal */
-  --icon-oanda: #2f8f4e;        /* green */
-  --icon-intudigital: #f26b1d;  /* orange */
-
   /* Frosted glass. The tint is the page background at partial opacity, so
      whatever passes under the control shows through it. */
   --glass-bg: rgb(255 255 255 / 60%);
@@ -119,13 +115,15 @@
   /* Type */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, Helvetica, Arial, sans-serif;
-  --font-display: "Inter Tight", var(--font-sans);
+  /* Display face for the headline and section titles. */
+  --font-display: "Instrument Sans", var(--font-sans);
 
   --text-xs: 0.75rem;     /* 12px  copyright */
-  --text-sm: 0.875rem;    /* 14px  location */
+  --text-sm: 0.875rem;    /* 14px  location, job dates */
   --text-base: 1.0625rem; /* 17px  body, intro (18px from 48em up) */
   --text-link: 1rem;      /* 16px  footer contact links */
-  --text-lg: 1.5rem;      /* 24px  name, role */
+  --text-name: 1.25rem;   /* 20px  name */
+  --text-lg: 1.5rem;      /* 24px  section titles */
   --text-display: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem); /* 28 to 40 intro */
   --text-xl: 2.5rem;      /* 40px  contact heading */
 
@@ -135,6 +133,7 @@
   --weight-light: 300;
   --weight-regular: 400;
   --weight-medium: 500;
+  --weight-semibold: 600;
   --weight-bold: 700;
   --weight-heavy: 800;
   --weight-black: 900;
@@ -189,7 +188,7 @@
   --control-size: var(--base-x7);  /* 56 */
   --icon-size: var(--base-x3);     /* 24 default glyph box */
   --avatar-size: var(--base-x8);   /* 64 profile photo */
-  --app-icon-size: var(--base-x5); /* 40 company icon on each role */
+  --app-icon-size: var(--base-x6); /* 48 company icon on each role */
   --target-size: 2.75rem;          /* 44 minimum touch target, WCAG floor */
   --radius-lg: var(--radius-large);/* 32, was 30 */
 
