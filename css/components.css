@@ -181,25 +181,17 @@ button.avatar {
   margin-top: var(--space-6);    /* 40 below the header */
 }
 
-/* The glass, the hairlines and the links all keep to the measure: the
+/* The background, the hairlines and the links all keep to the measure: the
    bar is exactly as wide as the text column, nothing beyond it. */
 .page-nav > .page-nav-list {
   grid-column: var(--measure-start) / span var(--measure-span);
   border-block: 1px solid var(--color-border);
-  background-color: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  background-color: var(--color-bg); /* solid, so text scrolls cleanly under it */
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--space-6);    /* 40 between items */
   padding-inline: var(--space-1); /* 8 inside the bar, left and right */
   list-style: none;
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .page-nav > .page-nav-list {
-    background-color: var(--color-bg);
-  }
 }
 
 .page-nav-link {
@@ -340,7 +332,8 @@ a.app-icon:hover {
 /* Links, everywhere on the page: a solid hairline in a soft tint of the
    text colour, firming to full strength and the link blue on hover and
    focus. Quiet at rest, unmistakable on intent. */
-.job-company a {
+.job-company a,
+.job-desc a {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
@@ -350,13 +343,16 @@ a.app-icon:hover {
 }
 
 .job-company a:hover,
-.job-company a:focus-visible {
+.job-company a:focus-visible,
+.job-desc a:hover,
+.job-desc a:focus-visible {
   color: var(--color-link);
   text-decoration-color: currentColor;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .job-company a {
+  .job-company a,
+  .job-desc a {
     transition: none;
   }
 }
