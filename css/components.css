@@ -731,6 +731,32 @@ a.app-icon:hover {
   padding-bottom: calc(var(--space-8) + var(--target-size) + 2px + var(--space-4) + env(safe-area-inset-bottom, 0px));
 }
 
+/* The contact block sits in a soft grey card: a very light grey, 24
+   corners, no rule or shadow. Phone: the card fills the text column with
+   32 inside. Tablet and up: it reaches 40 past the column on each side
+   with 40 inside, so its text still lines up with the page above. */
+.contact-card {
+  padding: var(--space-5);       /* 32 */
+  padding-bottom: calc(var(--space-5) + var(--space-1)); /* 40 */
+  border-radius: calc(var(--radius-medium) + var(--space-1)); /* 24 */
+  background-color: #fafafa;     /* barely off white */
+  margin-bottom: var(--space-8); /* 64 above the copyright */
+}
+
+@media (prefers-color-scheme: dark) {
+  .contact-card {
+    background-color: #131315;   /* barely off the page black */
+  }
+}
+
+@media (min-width: 48em) {
+  .contact-card {
+    margin-inline: calc(-1 * (var(--space-5) + var(--space-1))); /* -40 */
+    padding: calc(var(--space-5) + var(--space-1)); /* 40 */
+    padding-bottom: calc(var(--space-6) + var(--space-1)); /* 48 */
+  }
+}
+
 /* Matches .experience-heading: the intro's display face, one step down. */
 .contact-heading {
   font-family: var(--font-display);
@@ -751,7 +777,7 @@ a.app-icon:hover {
 .contact-list {
   list-style: none;
   margin-top: var(--space-3);    /* 16 to the first row */
-  margin-bottom: var(--space-8); /* 64 above the copyright */
+  margin-bottom: calc(-1 * (var(--space-3) - 2px)); /* cancel the last row's 14, so the card's padding is even */
 }
 
 /* Icon and link on one line, 12 apart. The value can still wrap
