@@ -46,6 +46,57 @@
   object-fit: cover;
 }
 
+button.avatar {
+  padding: 0;
+  cursor: zoom-in;
+}
+
+/* ---------- Lightbox ----------
+   The photo, large and circular like the avatar, over a dimmed, blurred
+   page. A click anywhere closes it; Escape does too, natively. */
+.lightbox {
+  padding: 0;
+  border: 0;
+  background: none;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  overflow: visible;
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  width: min(300px, 90vw);       /* 300, smaller only on very narrow screens */
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;            /* a circle, like the avatar */
+}
+
+.lightbox::backdrop {
+  background-color: rgb(0 0 0 / 75%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] {
+    animation: lightbox-in 320ms var(--ease);
+  }
+
+  .lightbox[open]::backdrop {
+    animation: lightbox-fade 320ms var(--ease);
+  }
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; transform: scale(0.96); }
+}
+
+@keyframes lightbox-fade {
+  from { opacity: 0; }
+}
+
 /* Masthead: three quiet steps, 20 / 16 / 14. The name leads by weight
    more than size, so it sits under the section titles, not over them. */
 .logo {
@@ -116,6 +167,7 @@
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--color-title);
+  text-wrap: balance;            /* a paragraph, so set here: base gives p "pretty" */
 }
 
 /* ---------- Page nav ----------
@@ -240,7 +292,7 @@
    the side. */
 .app-icon {
   grid-column: 2;
-  grid-row: 1 / span 5;          /* title, company, dates, two paragraphs */
+  grid-row: 1 / span 4;          /* title, company, dates, paragraph */
   width: var(--app-icon-size);
   height: var(--app-icon-size);
   border-radius: calc(var(--app-icon-size) * 0.225);

@@ -40,6 +40,15 @@ function initPageNav() {
     });
   }
 
+  // About is the first section, so it takes you to the very top of the
+  // page, masthead included, rather than to the section's own edge.
+  const about = links.find((link) => link.getAttribute("href") === "#about");
+  about?.addEventListener("click", (event) => {
+    event.preventDefault();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
+  });
+
   update();
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
@@ -53,10 +62,21 @@ if (location.hash) {
 }
 window.scrollTo({ top: 0, behavior: "instant" });
 
+/* Opens the photo in the lightbox; any click on it closes it again. */
+function initLightbox() {
+  const trigger = document.querySelector("button.avatar");
+  const dialog = document.querySelector(".lightbox");
+  if (!trigger || !dialog || typeof dialog.showModal !== "function") return;
+
+  trigger.addEventListener("click", () => dialog.showModal());
+  dialog.addEventListener("click", () => dialog.close());
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   await Promise.all([
     loadComponent("header.html", "header-container"),
     loadComponent("footer.html", "footer-container"),
   ]);
   initPageNav();
+  initLightbox();
 });
