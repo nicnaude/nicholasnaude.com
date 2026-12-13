@@ -494,6 +494,19 @@ button.avatar {
   display: none;
 }
 
+/* Full nav: Email. Collapsed nav (480 and narrower): Call. */
+@media (min-width: 30.0625em) {
+  .page-nav-phone {
+    display: none;
+  }
+}
+
+@media (max-width: 30em) {
+  .page-nav-email {
+    display: none;
+  }
+}
+
 .page-nav a.page-nav-whatsapp[target]::after {
   content: none;
 }
@@ -521,6 +534,12 @@ button.avatar {
 
 .page-nav-call .icon {
   --icon-size: var(--base-x2);   /* 16 */
+}
+
+/* Full nav: the envelope a step larger, so the Email pill carries the
+   same visual weight as the glyph-only circles on mobile. */
+.page-nav-email .icon {
+  --icon-size: 1.25rem;          /* 20 */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -592,6 +611,7 @@ button.avatar {
   font-weight: var(--weight-medium);
   line-height: 1.2;
   letter-spacing: -0.01em;
+  word-spacing: 0.02em;          /* a hair more room between words */
   margin-bottom: var(--base-x6); /* 48 to the first role, as between roles */
 }
 
@@ -666,6 +686,7 @@ a.app-icon:hover {
 
 .job-title {
   font-family: var(--font-display);
+  word-spacing: 0.02em;          /* a hair more room between words */
   font-weight: var(--weight-bold);
   line-height: var(--leading-body);
 }
@@ -738,6 +759,7 @@ a.app-icon:hover {
   font-weight: var(--weight-medium);
   line-height: 1.2;
   letter-spacing: -0.01em;
+  word-spacing: 0.02em;          /* a hair more room between words */
 }
 
 /* One line of body copy between the heading and the rows. */
@@ -802,8 +824,8 @@ a.app-icon:hover {
 }
 
 .icon-email {
-  -webkit-mask-image: url("../assets/email.svg");
-          mask-image: url("../assets/email.svg");
+  -webkit-mask-image: url("../assets/envelope.svg");
+          mask-image: url("../assets/envelope.svg");
 }
 
 .icon-whatsapp {
