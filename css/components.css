@@ -259,6 +259,20 @@ button.avatar {
   list-style: none;
 }
 
+/* Scroll reveal. JS adds .is-revealing to the list, so without JS (or
+   with reduced motion, where JS skips it) every role simply shows. Each
+   role fades in and rises 16 once, as it enters the viewport. */
+.job-list.is-revealing .job {
+  opacity: 0;
+  transform: translateY(var(--space-3));
+  transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+}
+
+.job-list.is-revealing .job.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 /* Each role: the icon on top, then title, company, dates and paragraph. */
 .job {
   padding-bottom: var(--base-x6); /* 48 above the hairline */
