@@ -164,8 +164,10 @@ button.avatar {
   font-family: var(--font-display);
   font-size: var(--text-display);
   font-weight: var(--weight-regular);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-stretch: 100%;            /* full width: the face's narrower cuts read as squashed */
+  line-height: 1.2;              /* room between lines at display size */
+  letter-spacing: -0.01em;       /* a touch tight; the face is already compact */
+  word-spacing: -0.05em;         /* close the gaps between words without crowding letters */
   color: var(--color-title);
   text-wrap: balance;            /* a paragraph, so set here: base gives p "pretty" */
 }
@@ -247,19 +249,19 @@ button.avatar {
   font-weight: var(--weight-medium);
   line-height: 1.2;
   letter-spacing: -0.01em;
-  margin-bottom: var(--space-4); /* 24 to the first role */
+  margin-bottom: var(--base-x6); /* 48 to the first role, as between roles */
 }
 
 .job-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);           /* 32 between roles */
+  gap: var(--base-x6);           /* 48 below the hairline to the next role */
   list-style: none;
 }
 
 /* Each role: the icon on top, then title, company, dates and paragraph. */
 .job {
-  padding-bottom: var(--space-5); /* 32 above the hairline */
+  padding-bottom: var(--base-x6); /* 48 above the hairline */
   border-bottom: 1px solid var(--color-border); /* same hairline as the contact rows */
 }
 
@@ -269,7 +271,7 @@ button.avatar {
 }
 
 .job-desc {
-  margin-top: var(--space-1);    /* 8 below the dates */
+  margin-top: var(--space-3);    /* 16 below the dates */
 }
 
 /* 48px app icon above each role. Corner radius follows the app icon
