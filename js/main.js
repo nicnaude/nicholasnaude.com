@@ -64,28 +64,6 @@ if (location.hash) {
 }
 window.scrollTo({ top: 0, behavior: "instant" });
 
-/* Fades each job in as it scrolls into view, once. Skipped entirely
-   with reduced motion or without IntersectionObserver. */
-function initJobReveal() {
-  const list = document.querySelector(".job-list");
-  if (!list || !("IntersectionObserver" in window)) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    { rootMargin: "0px 0px -10% 0px", threshold: 0.15 }
-  );
-
-  list.classList.add("is-revealing");
-  list.querySelectorAll(".job").forEach((job) => observer.observe(job));
-}
-
 /* Opens the photo in the lightbox; any click on it closes it again. */
 function initLightbox() {
   const trigger = document.querySelector("button.avatar");
@@ -104,5 +82,3 @@ document.addEventListener("DOMContentLoaded", async () => {
   initPageNav();
   initLightbox();
 });
-
-initJobReveal();
