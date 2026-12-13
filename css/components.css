@@ -163,7 +163,7 @@ button.avatar {
 .intro-heading {
   font-family: var(--font-display);
   font-size: var(--text-display);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-medium);
   font-stretch: 100%;            /* full width: the face's narrower cuts read as squashed */
   line-height: 1.2;              /* room between lines at display size */
   letter-spacing: -0.01em;       /* a touch tight; the face is already compact */
