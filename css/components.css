@@ -598,41 +598,28 @@ button.avatar {
 
 /* ---------- Experience ---------- */
 .experience {
-  margin-top: var(--space-8);    /* 64 below the copy */
+  margin-top: calc(var(--space-8) + var(--space-1)); /* 72 below the copy */
 }
 
-/* The intro's display face, one step down, a touch firmer, under a
-   solid rule. */
+/* The intro's display face, one step down, a touch firmer. */
 .experience-heading {
-  padding-top: var(--space-4);   /* 24 below the rule, as on Contact */
-  border-top: 1px solid var(--color-title);
   font-family: var(--font-display);
   font-size: var(--text-lg);     /* 24 */
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-bold);
   line-height: 1.2;
   letter-spacing: -0.01em;
   word-spacing: 0.02em;          /* a hair more room between words */
-  margin-bottom: var(--base-x6); /* 48 to the first role, as between roles */
+  margin-bottom: var(--base-x6); /* 48 to the first role */
 }
 
 .job-list {
   display: flex;
   flex-direction: column;
-  gap: var(--base-x6);           /* 48 below the hairline to the next role */
+  gap: calc(var(--space-8) + var(--space-1)); /* 72 between roles */
   list-style: none;
 }
 
 /* Each role: the icon on top, then title, company, dates and paragraph. */
-.job {
-  padding-bottom: var(--base-x6); /* 48 above the hairline */
-  border-bottom: 1px solid var(--color-border); /* same hairline as the contact rows */
-}
-
-.job:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
 .job-desc {
   margin-top: var(--space-3);    /* 16 below the dates */
 }
@@ -740,7 +727,7 @@ a.app-icon:hover {
 }
 
 /* ---------- Footer ----------
-   A solid rule above the heading, an intro line, then one row per
+   The heading, an intro line, then one row per
    channel: icon, then the link. 64 above (from
    the content wrapper), 64 to the copyright. */
 /* 64 below the copyright, plus room for the floating nav (46 tall, 24
@@ -749,14 +736,11 @@ a.app-icon:hover {
   padding-bottom: calc(var(--space-8) + var(--target-size) + 2px + var(--space-4) + env(safe-area-inset-bottom, 0px));
 }
 
-/* Matches .experience-heading: the intro's display face, one step down,
-   here under a solid rule that opens the section. */
+/* Matches .experience-heading: the intro's display face, one step down. */
 .contact-heading {
-  padding-top: var(--space-4);   /* 24 below the rule */
-  border-top: 1px solid var(--color-title);
   font-family: var(--font-display);
   font-size: var(--text-lg);     /* 24 */
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-bold);
   line-height: 1.2;
   letter-spacing: -0.01em;
   word-spacing: 0.02em;          /* a hair more room between words */
@@ -782,7 +766,7 @@ a.app-icon:hover {
   align-items: center;
   flex-wrap: wrap;
   column-gap: calc(var(--space-1) + var(--base-half));    /* 12 between icon and link */
-  padding-block: var(--space-3); /* 16 above and below each row */
+  padding-block: calc(var(--space-3) - 2px); /* 14 above and below: 28 between rows */
   font-size: var(--text-link);   /* 16 */
   color: var(--color-text);
 }

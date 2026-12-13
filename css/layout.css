@@ -29,5 +29,5 @@
 
 .content-wrapper {
   padding-top: var(--space-8);   /* 64 below the header */
-  padding-bottom: var(--space-8); /* 64 above the contact section */
+  padding-bottom: calc(var(--space-8) + var(--space-1)); /* 72 above the contact section */
 }
