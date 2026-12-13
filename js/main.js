@@ -4,7 +4,9 @@ async function loadComponent(file, elementId) {
   if (!target) return;
 
   try {
-    const response = await fetch(file);
+    // Revalidate each time, so the partials never run ahead of or behind
+    // the stylesheet that styles them.
+    const response = await fetch(file, { cache: "no-cache" });
     if (response.ok) {
       target.innerHTML = await response.text();
     }

@@ -1,5 +1,8 @@
-/* Entry point. Import order matters: tokens, base, layout, components. */
-@import url("tokens.css");
-@import url("base.css");
-@import url("layout.css");
-@import url("components.css");
+/* Entry point. Import order matters: tokens, base, layout, components.
+   The ?v= stamp, here and on the link and script in index.html, is bumped
+   on each release so browsers (mobile Safari especially, which holds on
+   to @imported sheets) fetch the current files. */
+@import url("tokens.css?v=20261213");
+@import url("base.css?v=20261213");
+@import url("layout.css?v=20261213");
+@import url("components.css?v=20261213");
