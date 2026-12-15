@@ -1,33 +1,90 @@
-/* ---------- Header ---------- */
+/* ---------- Header ----------
+   The photo and the name pill sit fixed at the top centre of the screen.
+   The title and location start just under them and scroll with the page,
+   up behind the photo; so does everything else. The header's top padding
+   reserves the fixed bar's space so the page starts below it. */
 .site-header {
   position: relative;
-  padding-top: var(--space-9);
+  padding-top: calc(var(--masthead-top) + var(--masthead-height) + var(--space-3)); /* 16 under the pill */
 }
 
-/* Mobile: photo sits above the name. From 48em: beside it. */
 .site-identity {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
+  align-items: center;
 }
 
-/* From 48em the three lines sit beside the photo. Their block (about 70)
-   is close to the photo's 64, so centring lines both edges up. */
-@media (min-width: 48em) {
-  .site-identity {
-    flex-direction: row;
-    align-items: center;
-  }
+/* Fixed photo and name: a centred column, the photo just over the pill. Only the photo and
+   the pill take clicks; the space beside them lets clicks through. */
+.identity-bar {
+  position: fixed;
+  top: var(--masthead-top);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  pointer-events: none;
 }
 
-/* No gaps between the lines: their line heights set one even rhythm.
-   Set in the display face, so the masthead matches the titles. */
+/* The photo overlaps the top of the pill by 2px and sits over it. */
+.identity-bar .avatar {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -2px;
+}
+
+.identity-bar > * {
+  pointer-events: auto;
+}
+
+/* Title and location, centred under the pill. No gap between the lines:
+   their line heights set one even rhythm. Set in the display face, so
+   the masthead matches the titles. */
 .identity-text {
   font-family: var(--font-display);
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   min-width: 0;
+}
+
+/* ---------- Top fade ----------
+   The bottom fade, mirrored: same 96 height (plus the safe area), same
+   gradient and two blur layers, flipped to run down from the top edge.
+   Content scrolling up behind the photo blurs and fades into the page
+   colour. Never takes clicks. */
+.masthead-fade {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 9;                    /* under the bar's 10 */
+  height: calc(var(--space-10) + env(safe-area-inset-top, 0px)); /* 96 */
+  pointer-events: none;
+  background: linear-gradient(to top, transparent, var(--color-bg) 85%);
+}
+
+.masthead-fade::before,
+.masthead-fade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.masthead-fade::before {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 40%);
+          mask-image: linear-gradient(to top, transparent, #000 40%);
+}
+
+.masthead-fade::after {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(to top, transparent 35%, #000 85%);
+          mask-image: linear-gradient(to top, transparent 35%, #000 85%);
 }
 
 /* 64px circle for the profile photo. */
@@ -139,13 +196,20 @@ button.avatar {
   from { opacity: 0; }
 }
 
-/* Masthead: three quiet steps, 20 / 16 / 14. The name leads by weight
-   more than size, so it sits under the section titles, not over them. */
+/* Masthead: the name in a glass pill, set like the nav (see Page nav for
+   the glass), then title and location in two quiet steps, 16 / 14. */
 .logo {
-  font-size: var(--text-name);   /* 20 */
+  display: flex;
+  align-items: center;
+  height: var(--name-pill-height); /* 40 */
+  padding-inline: var(--space-3);  /* 16 */
+  border-radius: 999px;
+  font-size: var(--text-link);   /* 16 */
   font-weight: var(--weight-semibold);
-  line-height: 1.3;
+  line-height: 1;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--color-title);
 }
 
 .title {
@@ -301,7 +365,8 @@ button.avatar {
    scrolls behind, a thin bright rim, a highlight along the top edge and a
    soft shadow. Falls back to the solid page colour without blur. */
 .page-nav-list,
-.page-nav-toggle {
+.page-nav-toggle,
+.logo {
   border: 1px solid rgb(255 255 255 / 55%);
   background-color: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
@@ -327,7 +392,8 @@ button.avatar {
      85%, since 60% white over a dark page reads as muddy grey, and the
      colour roles inside switch back to their light values. */
   .page-nav-list,
-  .page-nav-toggle {
+  .page-nav-toggle,
+  .logo {
     --glass-bg: rgb(255 255 255 / 85%);
     --color-text: var(--type-light-body);
     --color-title: var(--type-light-titles);
@@ -343,7 +409,8 @@ button.avatar {
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .page-nav-list,
-  .page-nav-toggle {
+  .page-nav-toggle,
+  .logo {
     background-color: var(--color-bg);
     border-color: var(--color-border);
   }

@@ -188,6 +188,11 @@
   --control-size: var(--base-x7);  /* 56 */
   --icon-size: var(--base-x3);     /* 24 default glyph box */
   --avatar-size: var(--base-x8);   /* 64 profile photo */
+  --name-pill-height: var(--base-x5); /* 40 name pill under the photo */
+  /* Fixed masthead: photo overlapping the name pill by 2. Sits 24 below
+     the top edge, clear of the notch or status bar. */
+  --masthead-top: calc(var(--base-x3) + env(safe-area-inset-top, 0px));
+  --masthead-height: calc(var(--avatar-size) + var(--name-pill-height) - 2px); /* 102 */
   --app-icon-size: var(--base-x6); /* 48 company icon on each role */
   --target-size: 2.75rem;          /* 44 minimum touch target, WCAG floor */
   --radius-lg: var(--radius-large);/* 32, was 30 */

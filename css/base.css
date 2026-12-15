@@ -9,7 +9,8 @@
 
 html {
   color-scheme: light dark;
-  scroll-padding-top: var(--space-6); /* anchors land 40 below the top */
+  /* Anchors land 24 below the fixed photo and name. */
+  scroll-padding-top: calc(var(--masthead-top) + var(--masthead-height) + var(--space-4));
   -webkit-text-size-adjust: 100%;
 }
 
