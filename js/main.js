@@ -34,6 +34,13 @@ function initPageNav() {
     window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
   });
 
+  // The name in the pill at the top also takes you back to the top.
+  document.querySelector(".logo-link")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
+  });
+
   update();
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
