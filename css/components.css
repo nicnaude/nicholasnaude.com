@@ -53,18 +53,17 @@
 }
 
 /* ---------- Top fade ----------
-   A band along the top of the screen, behind the photo and name: content
-   scrolling up into it blurs softly and fades gradually, reaching the
-   solid page colour only around the photo, so text stays visible as it
-   passes the pill and is gone by the time it reaches the photo. It ends where the title starts, so it never touches the page at
-   rest. Mirrors the bottom fade. Never takes clicks. */
+   The bottom fade, mirrored: same 96 height (plus the safe area), same
+   gradient and two blur layers, flipped to run down from the top edge.
+   Content scrolling up behind the photo blurs and fades into the page
+   colour. Never takes clicks. */
 .masthead-fade {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 9;                    /* under the bar's 10 */
-  height: calc(var(--masthead-top) + var(--masthead-height) + var(--space-3));
+  height: calc(var(--space-10) + env(safe-area-inset-top, 0px)); /* 96 */
   pointer-events: none;
-  background: linear-gradient(to top, transparent, var(--color-bg) 60%); /* solid only near the top */
+  background: linear-gradient(to top, transparent, var(--color-bg) 85%);
 }
 
 .masthead-fade::before,
@@ -77,15 +76,15 @@
 .masthead-fade::before {
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
-  -webkit-mask-image: linear-gradient(to top, transparent, #000 var(--space-3));
-          mask-image: linear-gradient(to top, transparent, #000 var(--space-3));
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 40%);
+          mask-image: linear-gradient(to top, transparent, #000 40%);
 }
 
 .masthead-fade::after {
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  -webkit-mask-image: linear-gradient(to top, transparent var(--space-4), #000 60%);
-          mask-image: linear-gradient(to top, transparent var(--space-4), #000 60%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(to top, transparent 35%, #000 85%);
+          mask-image: linear-gradient(to top, transparent 35%, #000 85%);
 }
 
 /* 64px circle for the profile photo. */
