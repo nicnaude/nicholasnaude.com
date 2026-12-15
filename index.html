@@ -4,6 +4,73 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Nicholas Naude - Senior Product Designer</title>
+    <meta name="description" content="Nicholas Naude is a Senior Product Designer in Amsterdam with 15+ years designing fintech, LegalTech SaaS and eCommerce products, now at Urban Sports Club.">
+    <link rel="canonical" href="https://nicholasnaude.com/">
+
+    <!-- Link previews (LinkedIn, Slack, WhatsApp, X). -->
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Nicholas Naude">
+    <meta property="og:title" content="Nicholas Naude - Senior Product Designer">
+    <meta property="og:description" content="Senior Product Designer in Amsterdam with 15+ years designing fintech, LegalTech SaaS and eCommerce products.">
+    <meta property="og:url" content="https://nicholasnaude.com/">
+    <meta property="og:image" content="https://nicholasnaude.com/assets/nicholasnaude.jpeg">
+    <meta property="og:image:width" content="2379">
+    <meta property="og:image:height" content="2379">
+    <meta property="og:image:alt" content="Photo of Nicholas Naude">
+    <meta property="og:locale" content="en_GB">
+    <meta property="profile:first_name" content="Nicholas">
+    <meta property="profile:last_name" content="Naude">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Nicholas Naude - Senior Product Designer">
+    <meta name="twitter:description" content="Senior Product Designer in Amsterdam with 15+ years designing fintech, LegalTech SaaS and eCommerce products.">
+    <meta name="twitter:image" content="https://nicholasnaude.com/assets/nicholasnaude.jpeg">
+
+    <!-- Structured data for search engines and AI agents. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfilePage",
+          "@id": "https://nicholasnaude.com/#page",
+          "url": "https://nicholasnaude.com/",
+          "name": "Nicholas Naude - Senior Product Designer",
+          "inLanguage": "en",
+          "mainEntity": { "@id": "https://nicholasnaude.com/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://nicholasnaude.com/#person",
+          "name": "Nicholas Naude",
+          "givenName": "Nicholas",
+          "familyName": "Naude",
+          "jobTitle": "Senior Product Designer",
+          "description": "Senior Product Designer with more than 15 years of experience in fintech, LegalTech SaaS and eCommerce, focused on systems thinking, user research and AI powered workflows.",
+          "url": "https://nicholasnaude.com/",
+          "image": "https://nicholasnaude.com/assets/nicholasnaude.jpeg",
+          "telephone": "+31682019982",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Amsterdam",
+            "addressCountry": "NL"
+          },
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Urban Sports Club",
+            "url": "https://urbansportsclub.com"
+          },
+          "alumniOf": [
+            { "@type": "Organization", "name": "Corsearch", "url": "https://corsearch.com" },
+            { "@type": "Organization", "name": "Equiti", "url": "https://www.equiti.com" },
+            { "@type": "Organization", "name": "OANDA", "url": "https://www.oanda.com" },
+            { "@type": "Organization", "name": "IntuDigital" }
+          ],
+          "knowsAbout": ["Product design", "UX design", "UI design", "User research", "Design systems", "Fintech", "LegalTech", "eCommerce", "Conversion optimisation", "AI powered workflows"],
+          "sameAs": ["https://www.linkedin.com/in/nicnaude"]
+        }
+      ]
+    }
+    </script>
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme: dark)">
     <!-- PNG first as the fallback; browsers that support SVG favicons use the
@@ -18,7 +85,32 @@
 </head>
 <body>
 
-    <div id="header-container"></div>
+    <div id="header-container">
+        <header class="site-header container">
+            <div class="header-inner">
+                <div class="site-identity">
+                    <!-- Full resolution original. Opens large in the lightbox below. -->
+                    <button class="avatar" type="button" aria-haspopup="dialog" aria-label="View photo of Nicholas Naude">
+                        <img src="assets/nicholasnaude.jpeg" alt="" width="64" height="64" decoding="async">
+                    </button>
+                    <div class="identity-text">
+                        <h1 class="logo">Nicholas Naude</h1>
+                        <p class="title">Senior Product Designer</p>
+                        <p class="location">Amsterdam</p>
+                    </div>
+                </div>
+                <!-- Menu removed while the site is a one pager. The .menu-toggle
+                     styles stay in components.css; restore this button to bring it
+                     back and it will sit back on the grid on its own. -->
+            </div>
+
+            <!-- Lightbox for the photo: closes on the button, any click, or Escape. -->
+            <dialog class="lightbox" aria-label="Photo of Nicholas Naude">
+                <button class="lightbox-close" type="button" aria-label="Close" autofocus></button>
+                <img src="assets/nicholasnaude.jpeg" alt="Nicholas Naude" width="300" height="300" decoding="async">
+            </dialog>
+        </header>
+    </div>
 
     <!-- Progressive blur and fade under the nav, at the bottom edge. -->
     <div class="page-fade" aria-hidden="true"></div>
@@ -110,9 +202,27 @@
         </div>
     </main>
 
-    <div id="footer-container"></div>
+    <div id="footer-container">
+        <footer class="site-footer container" id="contact">
+            <div class="contact-card">
+            <h2 class="contact-heading">Contact</h2>
+            <p class="contact-intro">Say hello, or book a walkthrough of my case studies.</p>
 
-    <script src="js/main.js?v=20261215w"></script>
+            <ul class="contact-list">
+                <li class="contact-row"><span class="icon icon-mask icon-email contact-icon" aria-hidden="true"></span><a class="contact-link" href="mailto:nicnaude@gmail.com">nicnaude@gmail.com</a><button class="copy-button" type="button" data-copy="nicnaude@gmail.com" aria-label="Copy email address"><span class="icon icon-mask icon-copy" aria-hidden="true"></span></button></li>
+                <li class="contact-row"><span class="icon icon-mask icon-whatsapp contact-icon" aria-hidden="true"></span><a class="contact-link" href="https://wa.me/31682019982" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (opens in new tab)</span></a><button class="copy-button" type="button" data-copy="https://wa.me/31682019982" aria-label="Copy WhatsApp link"><span class="icon icon-mask icon-copy" aria-hidden="true"></span></button></li>
+                <li class="contact-row"><span class="icon icon-mask icon-phone contact-icon" aria-hidden="true"></span><a class="contact-link" href="tel:+31682019982">+31 6 8201 9982</a><button class="copy-button" type="button" data-copy="+31 6 8201 9982" aria-label="Copy phone number"><span class="icon icon-mask icon-copy" aria-hidden="true"></span></button></li>
+                <li class="contact-row"><span class="icon icon-mask icon-linkedin contact-icon" aria-hidden="true"></span><a class="contact-link" href="https://www.linkedin.com/in/nicnaude" target="_blank" rel="me noopener">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a><button class="copy-button" type="button" data-copy="https://www.linkedin.com/in/nicnaude" aria-label="Copy LinkedIn link"><span class="icon icon-mask icon-copy" aria-hidden="true"></span></button></li>
+            </ul>
+            </div>
+            <p class="visually-hidden" role="status" id="copy-status"></p>
+
+            <p class="copyright">Copyright &copy; 2026 Nicholas Naude. All rights reserved.</p>
+            <button class="analytics-settings" type="button" data-analytics-settings>Cookie settings</button>
+        </footer>
+    </div>
+
+    <script src="js/main.js?v=20261215x"></script>
     <script src="js/analytics.js?v=20261215w"></script>
 </body>
 </html>
