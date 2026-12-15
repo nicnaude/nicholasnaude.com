@@ -1,11 +1,11 @@
 /* Analytics with consent. Google Analytics (GA4, via Google tag container
-   GTM-NLLCHHFH) loads only after the visitor presses Accept. Until then no
+   GTM-PZ8NLQPX) loads only after the visitor presses Accept. Until then no
    Google script loads and no cookie is set. The choice is kept in
    localStorage under "analytics-consent" ("granted" or "denied"). The footer
    "Cookie settings" button clears the choice and shows the banner again. */
 
 (function () {
-  const CONTAINER_ID = "GTM-NLLCHHFH";
+  const CONTAINER_ID = "GTM-PZ8NLQPX";
   const KEY = "analytics-consent";
 
   function readChoice() {
