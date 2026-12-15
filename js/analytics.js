@@ -76,7 +76,46 @@
     document.body.appendChild(banner);
   }
 
+  function clean(text) {
+    return (text || "").replace(/\s+/g, " ").trim().slice(0, 80);
+  }
+
+  /* One event, "button_click", for every button, link and role="button"
+     element. The name comes from data-track, aria-label, then visible text.
+     mailto and tel links send only their type, never the address or number. */
+  function trackClick(event) {
+    if (typeof window.gtag !== "function" || !window.__gaLoaded) return;
+    const el = event.target.closest("button, a, [role='button'], summary");
+    if (!el || el.closest(".analytics-prompt")) return;
+    const name =
+      clean(el.dataset.track) ||
+      clean(el.getAttribute("aria-label")) ||
+      clean(el.textContent) ||
+      clean(el.id) ||
+      "unnamed";
+    const params = {
+      button_name: name,
+      button_type: el.tagName.toLowerCase(),
+      button_section: (el.closest("header, nav, main, footer, section") || {}).tagName
+        ? el.closest("header, nav, main, footer, section").id ||
+          el.closest("header, nav, main, footer, section").tagName.toLowerCase()
+        : "page",
+      page_path: location.pathname,
+    };
+    const href = el.getAttribute("href") || "";
+    if (/^mailto:/i.test(href)) params.link_kind = "email";
+    else if (/^tel:/i.test(href)) params.link_kind = "phone";
+    else if (/^https?:/i.test(href)) {
+      params.link_kind = el.hostname === location.hostname ? "internal" : "outbound";
+      params.link_url = el.origin;
+    } else if (href.startsWith("#")) params.link_kind = "anchor";
+    window.gtag("event", "button_click", params);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    /* Capture phase, so it still fires if a handler stops propagation. */
+    document.addEventListener("click", trackClick, true);
+
     const choice = readChoice();
     if (choice === "granted") loadTag();
     else if (choice !== "denied") showBanner();
