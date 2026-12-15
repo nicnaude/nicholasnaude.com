@@ -2,7 +2,7 @@
 
 > Senior Product Designer based in Amsterdam, the Netherlands, with more than 15 years of experience turning complicated software into experiences that feel obvious. Specialises in fintech, LegalTech SaaS and eCommerce: dense data, strict compliance and users who don't have time to be confused. Currently at Urban Sports Club.
 
-Nicholas works at the intersection of systems thinking, user research and the latest tools, including AI, to remove friction. Originally from South Africa, he has led design teams across London, Dubai and Amsterdam through platform migrations, CMS rebuilds and design system overhauls.
+Nicholas works at the intersection of systems thinking, user research and the latest tools, including AI, to remove friction. Originally from South Africa, Nicholas has led design teams across London, Dubai and Amsterdam through platform migrations, CMS rebuilds and design system overhauls.
 
 Highlights:
 - Equiti: website and onboarding redesign that lifted conversion by 11.5%, cut onboarding steps by 35% and halved compliance sign off times.
