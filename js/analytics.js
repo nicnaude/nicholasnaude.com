@@ -54,16 +54,16 @@
   }
 
   function showBanner() {
-    if (document.querySelector(".consent-banner")) return;
+    if (document.querySelector(".analytics-prompt")) return;
     const banner = document.createElement("div");
-    banner.className = "consent-banner";
+    banner.className = "analytics-prompt";
     banner.setAttribute("role", "dialog");
     banner.setAttribute("aria-label", "Cookie consent");
     banner.innerHTML =
-      '<p class="consent-text">I use Google Analytics to see how many people visit this site. It sets cookies only if you accept.</p>' +
-      '<div class="consent-actions">' +
-      '<button class="consent-button" type="button" data-choice="denied">Decline</button>' +
-      '<button class="consent-button" type="button" data-choice="granted">Accept</button>' +
+      '<p class="analytics-prompt-text">I use Google Analytics to see how many people visit this site. It sets cookies only if you accept.</p>' +
+      '<div class="analytics-prompt-actions">' +
+      '<button class="analytics-prompt-button" type="button" data-choice="denied">Decline</button>' +
+      '<button class="analytics-prompt-button" type="button" data-choice="granted">Accept</button>' +
       "</div>";
     banner.addEventListener("click", (event) => {
       const button = event.target.closest("[data-choice]");
@@ -83,7 +83,7 @@
 
     /* Footer is injected after load, so listen on the document. */
     document.addEventListener("click", (event) => {
-      if (!event.target.closest("[data-cookie-settings]")) return;
+      if (!event.target.closest("[data-analytics-settings]")) return;
       saveChoice(null);
       removeAnalyticsCookies();
       showBanner();

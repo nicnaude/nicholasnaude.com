@@ -935,7 +935,7 @@ a[target="_blank"]:not(.app-icon)::after {
    Banner pinned to the bottom edge, plus the footer link that reopens it.
    Decline and Accept share one style so neither choice is steered. */
 
-.consent-banner {
+.analytics-prompt {
   position: fixed;
   inset-inline: var(--space-3);
   bottom: var(--space-3);
@@ -953,17 +953,17 @@ a[target="_blank"]:not(.app-icon)::after {
   box-shadow: 0 8px 32px rgb(0 0 0 / 12%);
 }
 
-.consent-text {
+.analytics-prompt-text {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
 }
 
-.consent-actions {
+.analytics-prompt-actions {
   display: flex;
   gap: var(--space-2);
 }
 
-.consent-button {
+.analytics-prompt-button {
   flex: 1;
   min-height: var(--target-size);
   padding-inline: var(--space-3);
@@ -978,18 +978,18 @@ a[target="_blank"]:not(.app-icon)::after {
   transition: background-color var(--duration) var(--ease);
 }
 
-.consent-button:hover,
-.consent-button:focus-visible {
+.analytics-prompt-button:hover,
+.analytics-prompt-button:focus-visible {
   background-color: var(--color-surface);
 }
 
-.consent-button:focus-visible,
-.cookie-settings:focus-visible {
+.analytics-prompt-button:focus-visible,
+.analytics-settings:focus-visible {
   outline: 2px solid var(--color-link);
   outline-offset: 2px;
 }
 
-.cookie-settings {
+.analytics-settings {
   margin-top: var(--space-1);
   padding: 0;
   font: inherit;
@@ -1001,12 +1001,12 @@ a[target="_blank"]:not(.app-icon)::after {
   cursor: pointer;
 }
 
-.cookie-settings:hover {
+.analytics-settings:hover {
   color: var(--color-title);
 }
 
 @media (min-width: 48em) {
-  .consent-banner {
+  .analytics-prompt {
     inset-inline: auto var(--space-4);
     bottom: var(--space-4);
     margin-inline: 0;
@@ -1014,7 +1014,7 @@ a[target="_blank"]:not(.app-icon)::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .consent-button {
+  .analytics-prompt-button {
     transition: none;
   }
 }
