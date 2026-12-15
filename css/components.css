@@ -930,3 +930,91 @@ a[target="_blank"]:not(.app-icon)::after {
   color: var(--color-muted);
   text-align: center;
 }
+
+/* ---------- Cookie consent ----------
+   Banner pinned to the bottom edge, plus the footer link that reopens it.
+   Decline and Accept share one style so neither choice is steered. */
+
+.consent-banner {
+  position: fixed;
+  inset-inline: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: var(--space-4);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-medium);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 12%);
+}
+
+.consent-text {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.consent-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.consent-button {
+  flex: 1;
+  min-height: var(--target-size);
+  padding-inline: var(--space-3);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-title);
+  background-color: transparent;
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease);
+}
+
+.consent-button:hover,
+.consent-button:focus-visible {
+  background-color: var(--color-surface);
+}
+
+.consent-button:focus-visible,
+.cookie-settings:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.cookie-settings {
+  margin-top: var(--space-1);
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cookie-settings:hover {
+  color: var(--color-title);
+}
+
+@media (min-width: 48em) {
+  .consent-banner {
+    inset-inline: auto var(--space-4);
+    bottom: var(--space-4);
+    margin-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent-button {
+    transition: none;
+  }
+}
