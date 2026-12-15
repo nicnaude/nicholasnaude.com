@@ -1,20 +1,3 @@
-/* Loads shared HTML partials into placeholder elements. */
-async function loadComponent(file, elementId) {
-  const target = document.getElementById(elementId);
-  if (!target) return;
-
-  try {
-    // Revalidate each time, so the partials never run ahead of or behind
-    // the stylesheet that styles them.
-    const response = await fetch(file, { cache: "no-cache" });
-    if (response.ok) {
-      target.innerHTML = await response.text();
-    }
-  } catch (error) {
-    console.error("Error loading component:", file, error);
-  }
-}
-
 /* Marks the nav link for the section in view with aria-current, which
    the CSS styles as the current item. A section counts as current once
    its top passes the upper third of the viewport. */
@@ -155,11 +138,7 @@ function initCopyButtons() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
-  await Promise.all([
-    loadComponent("header.html", "header-container"),
-    loadComponent("footer.html", "footer-container"),
-  ]);
+document.addEventListener("DOMContentLoaded", () => {
   initPageNav();
   initLightbox();
   initCopyButtons();
