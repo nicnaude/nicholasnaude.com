@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Nicholas Naude - Senior Product Designer</title>
+    <title>Nicholas Naude · Senior Product Designer in Amsterdam</title>
     <meta name="description" content="Nicholas Naude is a Senior Product Designer in Amsterdam with 15+ years designing fintech, LegalTech SaaS and eCommerce products, now at Urban Sports Club.">
     <link rel="canonical" href="https://nicholasnaude.com/">
 
     <!-- Link previews (LinkedIn, Slack, WhatsApp, X). -->
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="Nicholas Naude">
-    <meta property="og:title" content="Nicholas Naude - Senior Product Designer">
+    <meta property="og:title" content="Nicholas Naude · Senior Product Designer in Amsterdam">
     <meta property="og:description" content="Senior Product Designer in Amsterdam with 15+ years designing fintech, LegalTech SaaS and eCommerce products.">
     <meta property="og:url" content="https://nicholasnaude.com/">
     <meta property="og:image" content="https://nicholasnaude.com/assets/nicholasnaude.jpeg">
@@ -21,7 +21,7 @@
     <meta property="profile:first_name" content="Nicholas">
     <meta property="profile:last_name" content="Naude">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Nicholas Naude - Senior Product Designer">
+    <meta name="twitter:title" content="Nicholas Naude · Senior Product Designer in Amsterdam">
     <meta name="twitter:description" content="Senior Product Designer in Amsterdam with 15+ years designing fintech, LegalTech SaaS and eCommerce products.">
     <meta name="twitter:image" content="https://nicholasnaude.com/assets/nicholasnaude.jpeg">
 
@@ -31,12 +31,28 @@
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": "WebSite",
+          "@id": "https://nicholasnaude.com/#website",
+          "url": "https://nicholasnaude.com/",
+          "name": "Nicholas Naude",
+          "alternateName": ["nicholasnaude.com", "Nicholas Naude Portfolio"],
+          "inLanguage": "en",
+          "publisher": { "@id": "https://nicholasnaude.com/#person" }
+        },
+        {
           "@type": "ProfilePage",
           "@id": "https://nicholasnaude.com/#page",
           "url": "https://nicholasnaude.com/",
-          "name": "Nicholas Naude - Senior Product Designer",
+          "name": "Nicholas Naude · Senior Product Designer in Amsterdam",
           "inLanguage": "en",
-          "mainEntity": { "@id": "https://nicholasnaude.com/#person" }
+          "isPartOf": { "@id": "https://nicholasnaude.com/#website" },
+          "about": { "@id": "https://nicholasnaude.com/#person" },
+          "mainEntity": { "@id": "https://nicholasnaude.com/#person" },
+          "hasPart": [
+            { "@type": "WebPageElement", "@id": "https://nicholasnaude.com/#about", "name": "About", "url": "https://nicholasnaude.com/#about" },
+            { "@type": "WebPageElement", "@id": "https://nicholasnaude.com/#experience", "name": "Experience", "url": "https://nicholasnaude.com/#experience" },
+            { "@type": "WebPageElement", "@id": "https://nicholasnaude.com/#contact", "name": "Contact", "url": "https://nicholasnaude.com/#contact" }
+          ]
         },
         {
           "@type": "Person",
@@ -66,7 +82,10 @@
             { "@type": "Organization", "name": "IntuDigital" }
           ],
           "knowsAbout": ["Product design", "UX design", "UI design", "User research", "Design systems", "Fintech", "LegalTech", "eCommerce", "Conversion optimisation", "AI powered workflows"],
-          "sameAs": ["https://www.linkedin.com/in/nicnaude"]
+          "sameAs": [
+            "https://www.linkedin.com/in/nicnaude",
+            "https://github.com/nicnaude"
+          ]
         }
       ]
     }
