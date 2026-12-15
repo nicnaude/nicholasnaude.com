@@ -1,0 +1,28 @@
+# Nicholas Naude
+
+> Senior Product Designer based in Amsterdam, the Netherlands, with more than 15 years of experience turning complicated software into experiences that feel obvious. Specialises in fintech, LegalTech SaaS and eCommerce: dense data, strict compliance and users who don't have time to be confused. Currently at Urban Sports Club.
+
+Nicholas works at the intersection of systems thinking, user research and the latest tools, including AI, to remove friction. Originally from South Africa, he has led design teams across London, Dubai and Amsterdam through platform migrations, CMS rebuilds and design system overhauls.
+
+Highlights:
+- Equiti: website and onboarding redesign that lifted conversion by 11.5%, cut onboarding steps by 35% and halved compliance sign off times.
+- OANDA: rebuilt oanda.com and its onboarding from scratch, growing new traded accounts by 20%.
+- Corsearch: designed AI powered workflows that help legal analysts detect and take down intellectual property infringements faster.
+
+## Experience
+
+- Senior Product Designer, Urban Sports Club (Aug 2025 to present, Amsterdam): Member Growth team, optimising the acquisition funnel to attract new members, increase upgrades and improve retention, using AI across all workflows to prototype, test and learn faster.
+- Senior UX/UI Designer, Corsearch (Jul 2024 to Jul 2025, Amsterdam): redesigned the Takedown View, the core tool Enforcement teams use to send and track IP takedowns, showing each notice's status and who acts next (a person, the AI or an automated rule).
+- Head of User Experience & Design, Equiti (Aug 2021 to Apr 2024, London): led design teams across London, Dubai, Jordan and Kenya through the Equiti.com redesign, a new CMS, a design system across website, apps and customer portal, and a regional site structure for regulatory compliance.
+- Senior UX/UI Designer, OANDA (Mar 2018 to Aug 2021, London): rebuilt oanda.com on a new CMS with regional subfolders, localised content, a custom design system and onboarding tailored to each market's regulations.
+- UX/UI Designer, IntuDigital (May 2017 to Mar 2018, London): user research and design quality for intu.co.uk, UX for Black Friday and Christmas campaigns, and usability testing.
+
+## Links
+
+- [Portfolio](https://nicholasnaude.com/): about, experience and contact details
+- [Contact](https://nicholasnaude.com/#contact): email, WhatsApp, phone and LinkedIn
+- [LinkedIn](https://www.linkedin.com/in/nicnaude)
+
+## Optional
+
+- [Batch It privacy policy](https://nicholasnaude.com/batch-it/): privacy policy for Batch It, an app by Nicholas

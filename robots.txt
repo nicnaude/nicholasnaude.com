@@ -15,3 +15,5 @@ User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: CCBot
 Allow: /
+
+Sitemap: https://nicholasnaude.com/sitemap.xml
