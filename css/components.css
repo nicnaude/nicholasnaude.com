@@ -200,9 +200,7 @@ button.avatar {
    the glass), then title and location in two quiet steps, 16 / 14. */
 .logo {
   display: flex;
-  align-items: center;
   height: var(--name-pill-height); /* 40 */
-  padding-inline: var(--space-3);  /* 16 */
   border-radius: 999px;
   font-size: var(--text-link);   /* 16 */
   font-weight: var(--weight-semibold);
@@ -210,6 +208,16 @@ button.avatar {
   letter-spacing: -0.01em;
   white-space: nowrap;
   color: var(--color-title);
+}
+
+/* The whole pill is the link back to the top. */
+.logo-link {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-3);  /* 16 */
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
 }
 
 .title {
