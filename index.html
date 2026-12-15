@@ -100,7 +100,7 @@
     <link rel="apple-touch-icon" href="assets/favicon@2x.png">
     <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/instrument-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/main.css?v=20261215w">
+    <link rel="stylesheet" href="css/main.css?v=20261215y">
 </head>
 <body>
 
@@ -108,12 +108,17 @@
         <header class="site-header container">
             <div class="header-inner">
                 <div class="site-identity">
-                    <!-- Full resolution original. Opens large in the lightbox below. -->
-                    <button class="avatar" type="button" aria-haspopup="dialog" aria-label="View photo of Nicholas Naude">
-                        <img src="assets/nicholasnaude.jpeg" alt="" width="64" height="64" decoding="async">
-                    </button>
-                    <div class="identity-text">
+                    <!-- Photo and name, fixed at the top centre: the page
+                         scrolls up behind them. -->
+                    <div class="identity-bar">
+                        <!-- Full resolution original. Opens large in the lightbox below. -->
+                        <button class="avatar" type="button" aria-haspopup="dialog" aria-label="View photo of Nicholas Naude">
+                            <img src="assets/nicholasnaude.jpeg" alt="" width="64" height="64" decoding="async">
+                        </button>
                         <h1 class="logo">Nicholas Naude</h1>
+                    </div>
+                    <!-- Title and location scroll with the page, up behind the photo. -->
+                    <div class="identity-text">
                         <p class="title">Senior Product Designer</p>
                         <p class="location">Amsterdam</p>
                     </div>
@@ -130,6 +135,9 @@
             </dialog>
         </header>
     </div>
+
+    <!-- Fade and blur behind the photo and name, at the top edge. -->
+    <div class="masthead-fade" aria-hidden="true"></div>
 
     <!-- Progressive blur and fade under the nav, at the bottom edge. -->
     <div class="page-fade" aria-hidden="true"></div>
