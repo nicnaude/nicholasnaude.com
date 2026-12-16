@@ -83,29 +83,64 @@
     return (text || "").replace(/\s+/g, " ").trim().slice(0, 80);
   }
 
-  /* One event, "button_click", for every button, link and role="button"
-     element. The name comes from data-track, aria-label, then visible text.
-     mailto and tel links send only their type, never the address or number. */
-  function trackClick(event) {
-    if (typeof window.gtag !== "function" || !window.__gaLoaded) return;
-    const el = event.target.closest("button, a, [role='button'], summary");
-    if (!el || el.closest(".analytics-prompt")) return;
-    const name =
+  /* Visible text without the screen reader only parts, so "Corsearch
+     (opens in new tab)" is just "Corsearch". */
+  function visibleText(el) {
+    const copy = el.cloneNode(true);
+    copy.querySelectorAll(".visually-hidden").forEach((n) => n.remove());
+    return clean(copy.textContent);
+  }
+
+  function nameFor(el, href) {
+    /* mailto and tel links never use their text, which is the address or
+       number itself. */
+    const isContact = /^(mailto|tel):/i.test(href);
+    let host = "";
+    if (/^https?:/i.test(href)) host = el.hostname.replace(/^www\./, "");
+    return (
       clean(el.dataset.track) ||
       clean(el.getAttribute("aria-label")) ||
-      clean(el.textContent) ||
+      (isContact ? "" : visibleText(el)) ||
+      (/^mailto:/i.test(href) ? "Email" : "") ||
+      (/^tel:/i.test(href) ? "Phone" : "") ||
+      clean(el.getAttribute("title")) ||
+      clean((el.querySelector("img[alt]") || {}).alt) ||
+      host ||
       clean(el.id) ||
-      "unnamed";
+      "unnamed"
+    );
+  }
+
+  function sectionFor(el) {
+    const s = el.closest("header, nav, main, footer, section, dialog");
+    return s ? s.id || s.className.split(" ")[0] || s.tagName.toLowerCase() : "page";
+  }
+
+  /* One event, "button_click", for every button, link, role="button" and
+     summary, plus a click on the photo lightbox that closes it. Left click,
+     keyboard (Enter or Space) and middle click all count. The name comes
+     from data-track, aria-label, then visible text. mailto and tel links
+     send only their type, never the address or number. */
+  function trackClick(event) {
+    if (typeof window.gtag !== "function" || !window.__gaLoaded) return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    let el = target.closest("button, a, [role='button'], summary");
+    let lightbox = false;
+    if (!el) {
+      /* A click on the photo or backdrop closes the lightbox. */
+      el = target.closest("dialog.lightbox");
+      lightbox = !!el;
+    }
+    if (!el || el.closest(".analytics-prompt")) return;
+
+    const href = lightbox ? "" : el.getAttribute("href") || "";
     const params = {
-      button_name: name,
-      button_type: el.tagName.toLowerCase(),
-      button_section: (el.closest("header, nav, main, footer, section") || {}).tagName
-        ? el.closest("header, nav, main, footer, section").id ||
-          el.closest("header, nav, main, footer, section").tagName.toLowerCase()
-        : "page",
+      button_name: lightbox ? "Photo (click to close)" : nameFor(el, href),
+      button_type: lightbox ? "dialog" : el.tagName.toLowerCase(),
+      button_section: sectionFor(el),
       page_path: location.pathname,
     };
-    const href = el.getAttribute("href") || "";
     if (/^mailto:/i.test(href)) params.link_kind = "email";
     else if (/^tel:/i.test(href)) params.link_kind = "phone";
     else if (/^https?:/i.test(href)) {
@@ -118,6 +153,14 @@
   document.addEventListener("DOMContentLoaded", () => {
     /* Capture phase, so it still fires if a handler stops propagation. */
     document.addEventListener("click", trackClick, true);
+    /* A middle click opens a link in a new tab and fires auxclick, not click. */
+    document.addEventListener(
+      "auxclick",
+      (event) => {
+        if (event.button === 1) trackClick(event);
+      },
+      true
+    );
 
     const choice = readChoice();
     if (choice === "granted") loadTag();
