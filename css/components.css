@@ -29,9 +29,12 @@
   pointer-events: none;
 }
 
-/* The photo overlaps the top of the pill by 2px and sits over it. */
+/* The photo overlaps the top of the pill by 4px and sits over it:
+   2 from the negative margin, 2 more from nudging the photo alone down,
+   so the pill stays where it is. */
 .identity-bar .avatar {
   position: relative;
+  top: 2px;
   z-index: 1;
   margin-bottom: -2px;
 }
@@ -50,6 +53,64 @@
   align-items: center;
   text-align: center;
   min-width: 0;
+}
+
+/* ---------- Theme toggle ----------
+   A 46 glass circle at the top right, level with the photo, with a moon
+   (switch to dark) or a sun (switch to light). Hidden, and out of the tab
+   order, until the page has scrolled 500px; then it pops in, growing from
+   half size with a small overshoot. Reduced motion: it fades instead. */
+.theme-toggle {
+  position: fixed;
+  top: var(--masthead-top);
+  right: calc(var(--grid-margin) + env(safe-area-inset-right, 0px));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--target-size) + 2px);  /* 46, as the menu button */
+  height: calc(var(--target-size) + 2px);
+  border-radius: 50%;
+  color: var(--color-title);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.5);
+  transition: opacity 200ms var(--ease),
+              transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              visibility 0s linear 420ms;
+}
+
+.theme-toggle.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 200ms var(--ease),
+              transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              visibility 0s;
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle .icon {
+  --icon-size: 1.25rem;          /* 20 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-toggle.is-visible {
+    transform: none;
+  }
+
+  .theme-toggle {
+    transition: opacity 200ms var(--ease), visibility 0s linear 200ms;
+  }
+
+  .theme-toggle.is-visible {
+    transition: opacity 200ms var(--ease), visibility 0s;
+  }
 }
 
 /* ---------- Top fade ----------
@@ -375,6 +436,7 @@ button.avatar {
    soft shadow. Falls back to the solid page colour without blur. */
 .page-nav-list,
 .page-nav-toggle,
+.theme-toggle,
 .logo {
   border: 1px solid rgb(255 255 255 / 55%);
   background-color: var(--glass-bg);
@@ -402,11 +464,14 @@ button.avatar {
      colour roles inside switch back to their light values. */
   .page-nav-list,
   .page-nav-toggle,
+  .theme-toggle,
   .logo {
     --glass-bg: rgb(255 255 255 / 85%);
     --color-text: var(--type-light-body);
     --color-title: var(--type-light-titles);
-    --color-link: var(--type-light-link);
+    /* Hover on the white glass: HIG Blue mixed with 30% black, 5.7:1.
+       Plain #1E6EF4 is only 3.3:1 on this glass. */
+    --color-link: color-mix(in srgb, #1E6EF4 70%, #000);
     color-scheme: light;
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 70%),
@@ -414,11 +479,15 @@ button.avatar {
       0 8px 32px rgb(0 0 0 / 45%),
       0 1px 2px rgb(0 0 0 / 30%);
   }
+
+  .logo-link:focus-visible, .page-nav-toggle:focus-visible, .theme-toggle:focus-visible { outline-color: #ffffff; }
+  .page-nav-link:focus-visible { outline-offset: -2px; }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .page-nav-list,
   .page-nav-toggle,
+  .theme-toggle,
   .logo {
     background-color: var(--color-bg);
     border-color: var(--color-border);
@@ -547,27 +616,59 @@ button.avatar {
   font-size: var(--text-link);   /* 16, as the nav links */
   text-decoration: none;
   white-space: nowrap;
-  background-color: var(--type-light-link); /* #0013ff, the link hover blue; white on it 8.3:1 */
-  color: #ffffff;
-  box-shadow: 0 8px 32px rgb(0 19 255 / 25%), 0 1px 2px rgb(0 0 0 / 10%);
+  --btn-fill: var(--btn-email);
+  background-color: var(--btn-fill);
+  color: var(--btn-icon);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+  cursor: pointer;
   transition: background-color var(--duration) var(--ease);
 }
 
+/* States. Light mode: hover mixes the fill with 15% black, active with
+   30%. Dark mode (below): mixes with white instead, since a darker fill
+   on a dark page loses its edge. */
 .page-nav-call:hover {
-  background-color: #0010d6;     /* a step deeper, white on it 10.3:1 */
+  background-color: color-mix(in srgb, var(--btn-fill) 85%, #000);
 }
 
-/* WhatsApp: the Call pill in green, to the left of Email (or Call).
-   WhatsApp's own #25d366 can't carry white text (2.0:1), so a deeper
-   green that still reads as WhatsApp. No new-tab
-   mark here: the pill is a button, not a link in text. */
+.page-nav-call:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+.page-nav-call:active {
+  background-color: color-mix(in srgb, var(--btn-fill) 70%, #000);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* scale, not transform: the load animation holds transform. */
+  .page-nav-call:active {
+    scale: .96;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .page-nav-call:hover {
+    background-color: color-mix(in srgb, var(--btn-fill) 88%, #fff);
+  }
+
+  .page-nav-call:focus-visible {
+    outline-color: #fff;
+  }
+
+  .page-nav-call:active {
+    background-color: color-mix(in srgb, var(--btn-fill) 80%, #fff);
+  }
+}
+
+/* WhatsApp: HIG Green. Call: HIG Orange. No new-tab mark on WhatsApp:
+   the pill is a button, not a link in text. */
 .page-nav-whatsapp {
-  background-color: #00803a;     /* white on it 5.1:1 */
-  box-shadow: 0 8px 32px rgb(0 128 58 / 25%), 0 1px 2px rgb(0 0 0 / 10%);
+  --btn-fill: var(--btn-whatsapp);
 }
 
-.page-nav-whatsapp:hover {
-  background-color: #006b30;     /* a step deeper, white on it 6.6:1 */
+.page-nav-phone {
+  --btn-fill: var(--btn-call);
 }
 
 /* Desktop (1024 and up): Email (blue), WhatsApp. Phone and tablet
@@ -576,20 +677,6 @@ button.avatar {
 @media (min-width: 64em) {
   .page-nav-phone {
     display: none;
-  }
-}
-
-/* Phone and tablet: round buttons, all with white glyphs. Email keeps
-   the nav blue, as on desktop (8.3:1); Call burnt orange (5.2:1), WhatsApp the desktop green (5.1:1). Hover
-   takes each a step deeper. */
-@media (max-width: 63.9375em) {
-  .page-nav-phone {
-    background-color: #c2410c;
-    box-shadow: 0 8px 32px rgb(194 65 12 / 25%), 0 1px 2px rgb(0 0 0 / 10%);
-  }
-
-  .page-nav-phone:hover {
-    background-color: #9a3412;   /* white on it 7.3:1 */
   }
 }
 
@@ -626,12 +713,6 @@ button.avatar {
    same visual weight as the glyph-only circles on mobile. */
 .page-nav-email .icon {
   --icon-size: 1.25rem;          /* 20 */
-}
-
-@media (prefers-color-scheme: dark) {
-  .page-nav-call {
-    box-shadow: 0 8px 32px rgb(0 0 0 / 45%), 0 1px 2px rgb(0 0 0 / 30%);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -818,21 +899,53 @@ a.app-icon:hover {
    text colour, firming to full strength and the link blue on hover and
    focus. Quiet at rest, unmistakable on intent. */
 .job-company a,
-.job-desc a {
+.job-desc a,
+.contact-link {
+  color: var(--link);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
-  transition: color var(--duration) var(--ease),
-              text-decoration-color var(--duration) var(--ease);
+  text-underline-offset: 3px;
+  transition: color var(--duration) var(--ease);
+}
+
+.job-company a:link,
+.job-desc a:link,
+.contact-link:link {
+  color: var(--link);
+}
+
+.job-company a:visited,
+.job-desc a:visited,
+.contact-link:visited {
+  color: var(--link-visited);
 }
 
 .job-company a:hover,
-.job-company a:focus-visible,
 .job-desc a:hover,
-.job-desc a:focus-visible {
-  color: var(--color-link);
-  text-decoration-color: currentColor;
+.contact-link:hover {
+  color: var(--link-hover);
+  text-decoration-thickness: 2px;
+}
+
+.job-company a:focus-visible,
+.job-desc a:focus-visible,
+.contact-link:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+
+.job-company a:active,
+.job-desc a:active,
+.contact-link:active {
+  color: var(--link-active);
+}
+
+@media (prefers-color-scheme: dark) {
+  .job-company a:focus-visible,
+  .job-desc a:focus-visible,
+  .contact-link:focus-visible {
+    outline-color: #fff;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -936,22 +1049,9 @@ a.app-icon:hover {
   color: var(--color-title);
 }
 
-/* Same hairline as the company links. */
+/* Link colours and states are shared with the company links above. */
 .contact-link {
-  color: var(--color-title);
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
   overflow-wrap: anywhere;
-  transition: color var(--duration) var(--ease),
-              text-decoration-color var(--duration) var(--ease);
-}
-
-.contact-link:hover,
-.contact-link:focus-visible {
-  color: var(--color-link);
-  text-decoration-color: currentColor;
 }
 
 /* Copy: a quiet glyph after each value, in the muted grey, darkening on
@@ -1026,6 +1126,16 @@ a.app-icon:hover {
           mask-image: url("../assets/copy.svg");
 }
 
+.icon-sun {
+  -webkit-mask-image: url("../assets/sun.svg");
+          mask-image: url("../assets/sun.svg");
+}
+
+.icon-moon {
+  -webkit-mask-image: url("../assets/moon.svg");
+          mask-image: url("../assets/moon.svg");
+}
+
 .icon-linkedin {
   -webkit-mask-image: url("../assets/linkedin.svg");
           mask-image: url("../assets/linkedin.svg");
@@ -1089,6 +1199,10 @@ a[target="_blank"]:not(.app-icon)::after {
   border-radius: var(--radius-medium);
   box-shadow: 0 8px 32px rgb(0 0 0 / 12%);
 }
+
+.has-consent .page-nav{bottom:calc(var(--consent-h) + 24px)}
+html.has-consent body{padding-bottom:var(--consent-h)}
+html.has-consent{scroll-padding-bottom:calc(var(--consent-h) + 96px)}
 
 .analytics-prompt-text {
   font-size: var(--text-sm);

@@ -106,7 +106,9 @@
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
     <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/instrument-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/main.css?v=20261216za">
+    <link rel="stylesheet" href="css/main.css?v=20261217d">
+    <!-- Applies a saved light or dark choice before the first paint. -->
+    <script src="js/theme.js?v=20261217d"></script>
 </head>
 <body>
 
@@ -143,6 +145,12 @@
         </header>
     </div>
 
+    <!-- Light or dark switch, top right. Appears once the page has
+         scrolled 500px. Shows a moon in light mode and a sun in dark. -->
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+        <span class="icon icon-mask icon-moon" aria-hidden="true"></span>
+    </button>
+
     <!-- Fade and blur behind the photo and name, at the top edge. -->
     <div class="masthead-fade" aria-hidden="true"></div>
 
@@ -163,7 +171,7 @@
         </ul>
         <!-- Contact buttons, in this order wherever they show:
              desktop Email, WhatsApp;
-             phone and tablet Email (blue), WhatsApp (green), Call (burnt orange). -->
+             phone and tablet Email (blue), WhatsApp (green), Call (rust). -->
         <a class="page-nav-call page-nav-email" href="mailto:nicnaude@gmail.com">
             <span class="icon icon-mask icon-email" aria-hidden="true"></span>
             <span class="page-nav-call-label">Email</span>
@@ -256,7 +264,7 @@
         </footer>
     </div>
 
-    <script src="js/main.js?v=20261216za"></script>
-    <script src="js/analytics.js?v=20261215w"></script>
+    <script src="js/main.js?v=20261217d"></script>
+    <script src="js/analytics.js?v=20261217d"></script>
 </body>
 </html>

@@ -9,6 +9,19 @@
     <meta http-equiv="refresh" content="0; url=/">
     <link rel="canonical" href="https://nicholasnaude.com/">
     <title>Nicholas Naude - Senior Product Designer</title>
+    <meta name="color-scheme" content="light dark">
+    <!-- Link colours: Apple HIG tokens shared with the main site. Absolute
+         path, since this page is served at any missing address. -->
+    <link rel="stylesheet" href="/css/tokens.css?v=20261217b">
+    <style>
+      a { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      a:link { color: var(--link); }
+      a:visited { color: var(--link-visited); }
+      a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+      a:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+      a:active { color: var(--link-active); }
+      @media (prefers-color-scheme: dark) { a:focus-visible { outline-color: #fff; } }
+    </style>
     <script>location.replace("/");</script>
 </head>
 <body>

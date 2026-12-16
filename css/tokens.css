@@ -101,9 +101,21 @@
   --color-title: var(--type-light-titles);   /* 21:1   on bg */
   --color-text: var(--type-light-body);      /* 10.9:1 on bg */
   --color-muted: #565656;      /* 7.3:1 on bg, AAA for 13-14px text */
-  --color-link: var(--type-light-link);      /* 8.3:1  on bg */
+  --color-link: var(--link);
   --color-visited: var(--type-light-visited);/* 8.4:1  on bg */
   --color-accent: var(--brand-accent);       /* 10.8:1 on bg */
+  /* Apple HIG system colours.
+     https://developer.apple.com/design/human-interface-guidelines/color
+     Links: text on the page background. */
+  --link: #1E6EF4;               /* HIG Blue, increased contrast light, 4.57:1 on white */
+  --link-hover: color-mix(in srgb, #1E6EF4 85%, #000);   /* 5.9:1 */
+  --link-active: color-mix(in srgb, #1E6EF4 70%, #000);  /* 7.8:1 */
+  --link-visited: #564ADE;       /* HIG Indigo, increased contrast light, 6.1:1 */
+  /* Contact buttons: same fill in light and dark, white icon. */
+  --btn-email: #1E6EF4;          /* HIG Blue, white icon 4.57:1 */
+  --btn-whatsapp: #008932;       /* HIG Green, white icon 4.54:1 */
+  --btn-call: #C55300;           /* HIG Orange, white icon 4.55:1 */
+  --btn-icon: #FFFFFF;
 
   /* Frosted glass. The tint is the page background at partial opacity, so
      whatever passes under the control shows through it. */
@@ -214,12 +226,23 @@
     --color-title: #ffffff;    /* 19.3:1 on bg */
     --color-text: #e4e4e6;     /* 15.0:1 on bg */
     --color-muted: #a3a3a6;    /* 7.6:1  on bg, AAA for 13-14px text */
-    --color-link: #7d90ff;     /* 6.7:1  on bg, lifted from --type-light-link */
+    --color-link: var(--link);
+    --link: #0091FF;           /* HIG Blue, default dark, 5.97:1 on #0e0e0f */
+    --link-hover: #26A2FF;     /* 7.1:1 */
+    --link-active: #4CB2FF;    /* 8.4:1 */
+    --link-visited: #6D7CFF;   /* HIG Indigo, default dark, 5.5:1 */
     --color-visited: #d19bf0;  /* 8.9:1  on bg, lifted from --type-light-visited */
     --color-accent: #9db4f2;   /* 9.4:1  on bg, lifted from --brand-accent */
 
     --glass-bg: rgb(27 27 29 / 55%);
     --glass-bg-hover: rgb(27 27 29 / 78%);
+  }
+}
+
+/* Dark with increased contrast: HIG Blue, increased contrast dark, 9.0:1. */
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --link: #5CB8FF;
   }
 }
 

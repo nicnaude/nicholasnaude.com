@@ -57,7 +57,7 @@
     if (document.querySelector(".analytics-prompt")) return;
     const banner = document.createElement("div");
     banner.className = "analytics-prompt";
-    banner.setAttribute("role", "dialog");
+    banner.setAttribute("role", "region");
     banner.setAttribute("aria-label", "Cookie consent");
     banner.innerHTML =
       '<p class="analytics-prompt-text">I use Google Analytics to see how many people visit this site. It sets cookies only if you accept.</p>' +
@@ -72,8 +72,11 @@
       saveChoice(choice);
       if (choice === "granted") loadTag();
       banner.remove();
+      document.documentElement.classList.remove("has-consent");
     });
-    document.body.appendChild(banner);
+    document.body.prepend(banner);
+    document.documentElement.style.setProperty("--consent-h", banner.offsetHeight + 16 + "px");
+    document.documentElement.classList.add("has-consent");
   }
 
   function clean(text) {
