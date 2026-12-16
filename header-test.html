@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Header test - Nicholas Naude</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme: dark)">
+    <!-- PNG first as the fallback; browsers that support SVG favicons use the
+         later SVG. The PNG has a solid white background, so it also serves as
+         the home screen icon on iPhone and iPad. -->
+    <link rel="icon" href="assets/favicon@2x.png" type="image/png" sizes="440x440">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/favicon@2x.png">
+    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/instrument-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css?v=20261215t">
+    <link rel="stylesheet" href="css/header-test.css?v=1">
+</head>
+<body class="ht">
+
+    
+    <section class="hero" aria-label="Introduction">
+        <span class="chip c1" style="--i:0"><img src="assets/urbansportsclub.png" alt="" width="28" height="28">Urban Sports Club</span>
+        <span class="chip c2" style="--i:1">Senior Product Designer</span>
+        <span class="chip c3" style="--i:2"><strong>15+</strong> years</span>
+        <span class="chip c4" style="--i:3">Fintech</span>
+        <span class="chip c5" style="--i:4">LegalTech SaaS</span>
+        <span class="chip c6" style="--i:5">Amsterdam</span>
+        <span class="chip c7" style="--i:6"><strong>+11.5%</strong> <small>conversion</small></span>
+        <span class="chip c8" style="--i:7"><strong>+20%</strong> <small>new trading accounts</small></span>
+        <span class="chip c9" style="--i:8">eCommerce</span>
+        <span class="chip c10" style="--i:9">Design systems</span>
+
+        <div class="hero-name">
+            <h1>Nicholas Naude</h1>
+            <p>Senior Product Designer</p>
+        </div>
+
+        <div class="cursor" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v17.2l4.7-4.2 3.1 6.8 3-1.4-3.1-6.7 6.3-.3z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span class="cursor-label">Nicholas</span>
+        </div>
+
+        <span class="scroll-hint" aria-hidden="true">Scroll</span>
+    </section>
+
+    <div class="photo-fly" aria-hidden="true"><img src="assets/nicholasnaude.jpeg" alt="" width="320" height="320" decoding="async"></div>
+
+    <header class="site-header container">
+    <div class="header-inner">
+        <div class="site-identity">
+            <!-- Full resolution original. Opens large in the lightbox below. -->
+            <button class="avatar" type="button" aria-haspopup="dialog" aria-label="View photo of Nicholas Naude">
+                <img src="assets/nicholasnaude.jpeg" alt="" width="64" height="64" decoding="async">
+            </button>
+            <div class="identity-text">
+                <p class="logo">Nicholas Naude</p>
+                <p class="title">Senior Product Designer</p>
+                <p class="location">Amsterdam</p>
+            </div>
+        </div>
+        <!-- Menu removed while the site is a one pager. The .menu-toggle
+             styles stay in components.css; restore this button to bring it
+             back and it will sit back on the grid on its own. -->
+    </div>
+
+    <!-- Lightbox for the photo: closes on the button, any click, or Escape. -->
+    <dialog class="lightbox" aria-label="Photo of Nicholas Naude">
+        <button class="lightbox-close" type="button" aria-label="Close" autofocus></button>
+        <img src="assets/nicholasnaude.jpeg" alt="Nicholas Naude" width="300" height="300" decoding="async">
+    </dialog>
+</header>
+
+
+    <!-- Progressive blur and fade under the nav, at the bottom edge. -->
+    <div class="page-fade" aria-hidden="true"></div>
+
+    <!-- Floating pill, fixed to the bottom of the screen. -->
+    <nav class="page-nav container" aria-label="Sections">
+      <div class="page-nav-bar">
+        <!-- Narrow screens only: opens the list below as a small panel. -->
+        <button class="page-nav-toggle" type="button" aria-expanded="false" aria-controls="page-nav-menu" aria-label="Menu" hidden>
+            <span class="page-nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <ul class="page-nav-list" id="page-nav-menu">
+            <li><a class="page-nav-link" href="#about">About</a></li>
+            <li><a class="page-nav-link" href="#experience">Experience</a></li>
+            <li><a class="page-nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <!-- WhatsApp, to the left of Email (desktop) or Call (tablet and phone). -->
+        <a class="page-nav-call page-nav-whatsapp" href="https://wa.me/31682019982" target="_blank" rel="noopener">
+            <span class="icon icon-mask icon-whatsapp" aria-hidden="true"></span>
+            <span class="page-nav-call-label">WhatsApp</span><span class="visually-hidden"> (opens in new tab)</span>
+        </a>
+        <!-- Desktop only: Email. Tablet and phone show Call instead. -->
+        <a class="page-nav-call page-nav-email" href="mailto:nicnaude@gmail.com">
+            <span class="icon icon-mask icon-email" aria-hidden="true"></span>
+            <span class="page-nav-call-label">Email</span>
+        </a>
+        <!-- Tablet and phone only: Call. -->
+        <a class="page-nav-call page-nav-phone" href="tel:+31682019982">
+            <span class="icon icon-mask icon-phone" aria-hidden="true"></span>
+            <span class="page-nav-call-label">Call</span>
+        </a>
+      </div>
+    </nav>
+
+    <main>
+        <div class="container content-wrapper">
+            <section class="about" id="about" aria-labelledby="about-heading">
+                <h2 class="intro-heading" id="about-heading">Software tells a story.<br> I make it easy to follow.</h2>
+
+                <p>I'm a Senior Product Designer based in The Netherlands. For more than 15 years I've turned complicated software into experiences that feel obvious. My work sits at the intersection of systems thinking, user research, and a quiet obsession with using the latest tools and technologies to remove friction.</p>
+
+                <p>I've built my career inside industries most designers avoid: fintech, LegalTech SaaS and eCommerce. The ones with dense data, strict compliance, and users who don't have time to be confused. I've designed AI powered workflows that help legal analysts detect and take down IP infringement faster and with more confidence. I've led a full website and onboarding redesign that lifted conversion by 11.5%, cut onboarding steps by 35%, and halved compliance sign off times. I've rebuilt an onboarding flow from the ground up that grew new trading accounts by 20%.</p>
+
+                <p>Originally from South Africa, I've led design teams across London, Dubai and Amsterdam through platform migrations, CMS rebuilds and design system overhauls. I design less for how a product looks and more for whether someone can use it without ever having to think about it.</p>
+
+                <p>Good design leaves nothing to explain.</p>
+            </section>
+
+            <section class="experience" id="experience" aria-labelledby="experience-heading">
+                <h2 class="experience-heading" id="experience-heading">Experience</h2>
+                <ol class="job-list">
+                    <li class="job">
+                        <a class="app-icon" href="https://urbansportsclub.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/urbansportsclub.png" alt="" width="48" height="48" loading="lazy" decoding="async"></a>
+                        <h3 class="job-title">Senior Product Designer</h3>
+                        <p class="job-company"><a href="https://urbansportsclub.com" target="_blank" rel="noopener">Urban Sports Club<span class="visually-hidden"> (opens in new tab)</span></a></p>
+                        <p class="job-meta"><time datetime="2025-08">Aug 2025</time> to Present · Amsterdam</p>
+                        <p class="job-desc">I am embedded in the Member Growth team, where every touchpoint in the acquisition funnel is optimised to attract new members, increase upgrades and improve retention. I use AI extensively across all workflows to prototype, test and learn faster, so we ship quality at pace.</p>
+                    </li>
+                    <li class="job">
+                        <a class="app-icon" href="https://corsearch.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/corsearch.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></a>
+                        <h3 class="job-title">Senior UX/UI Designer</h3>
+                        <p class="job-company"><a href="https://corsearch.com" target="_blank" rel="noopener">Corsearch<span class="visually-hidden"> (opens in new tab)</span></a></p>
+                        <p class="job-meta"><time datetime="2024-07">Jul 2024</time> to <time datetime="2025-07">Jul 2025</time> · Amsterdam</p>
+                        <p class="job-desc">I worked on the redesigned Takedown View, the core tool Enforcement teams use to send and track IP takedowns. Every notice now shows its status and who acts next: a person, the AI or an automated rule. I tested it with Enforcers, Admins and Moderators, and early results showed fewer errors and faster processing.</p>
+                    </li>
+                    <li class="job">
+                        <a class="app-icon" href="https://www.equiti.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/equit.png" alt="" width="48" height="48" loading="lazy" decoding="async"></a>
+                        <h3 class="job-title">Head of User Experience &amp; Design</h3>
+                        <p class="job-company"><a href="https://www.equiti.com" target="_blank" rel="noopener">Equiti<span class="visually-hidden"> (opens in new tab)</span></a></p>
+                        <p class="job-meta"><time datetime="2021-08">Aug 2021</time> to <time datetime="2024-04">Apr 2024</time> · London</p>
+                        <p class="job-desc">I led design teams across London, Dubai, Jordan and Kenya through the <a href="https://www.equiti.com" target="_blank" rel="noopener">Equiti.com<span class="visually-hidden"> (opens in new tab)</span></a> redesign. We achieved an 11.5% lift in conversion, 35% fewer onboarding steps and compliance sign off in half the time. We delivered a new CMS, an extensive design system across the website, apps and customer portal, and a regional site structure that makes regulatory compliance easier across various regions and jurisdictions.</p>
+                    </li>
+                    <li class="job">
+                        <a class="app-icon" href="https://www.oanda.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/oanda.png" alt="" width="48" height="48" loading="lazy" decoding="async"></a>
+                        <h3 class="job-title">Senior UX/UI Designer</h3>
+                        <p class="job-company"><a href="https://www.oanda.com" target="_blank" rel="noopener">OANDA<span class="visually-hidden"> (opens in new tab)</span></a></p>
+                        <p class="job-meta"><time datetime="2018-03">Mar 2018</time> to <time datetime="2021-08">Aug 2021</time> · London</p>
+                        <p class="job-desc">My redesign of OANDA grew new traded accounts by 20%. I rebuilt <a href="https://www.oanda.com" target="_blank" rel="noopener">oanda.com<span class="visually-hidden"> (opens in new tab)</span></a> from scratch on a new CMS and replaced one form for everyone with onboarding tailored to each market's regulations. The old site held all content in one silo and guessed each visitor's market from IP address, location and browser language. That showed people the wrong language and products their region did not allow. Our team replaced it with an information architecture of regional subfolders, each with its own localised content, and a custom design system.</p>
+                    </li>
+                    <li class="job">
+                        <div class="app-icon"><img src="assets/intu.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></div>
+                        <h3 class="job-title">UX/UI Designer</h3>
+                        <p class="job-company">IntuDigital</p>
+                        <p class="job-meta"><time datetime="2017-05">May 2017</time> to <time datetime="2018-03">Mar 2018</time> · London</p>
+                        <p class="job-desc">I owned user research and design quality for intu.co.uk, one of the UK's largest shopping and content platforms. I led UX for the Black Friday and Christmas campaigns, worked on the redesigned gift card and centre homepages, and ran the usability testing that informed each design.</p>
+                    </li>
+                </ol>
+            </section>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="js/main.js?v=20261215t"></script>
+    <script src="js/header-test.js?v=1"></script>
+</body>
+</html>
