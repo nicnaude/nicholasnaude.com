@@ -55,64 +55,6 @@
   min-width: 0;
 }
 
-/* ---------- Theme toggle ----------
-   A 46 glass circle at the top right, level with the photo, with a moon
-   (switch to dark) or a sun (switch to light). Hidden, and out of the tab
-   order, until the page has scrolled 500px; then it pops in, growing from
-   half size with a small overshoot. Reduced motion: it fades instead. */
-.theme-toggle {
-  position: fixed;
-  top: var(--masthead-top);
-  right: calc(var(--grid-margin) + env(safe-area-inset-right, 0px));
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: calc(var(--target-size) + 2px);  /* 46, as the menu button */
-  height: calc(var(--target-size) + 2px);
-  border-radius: 50%;
-  color: var(--color-title);
-  cursor: pointer;
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(0.5);
-  transition: opacity 200ms var(--ease),
-              transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
-              visibility 0s linear 420ms;
-}
-
-.theme-toggle.is-visible {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition: opacity 200ms var(--ease),
-              transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
-              visibility 0s;
-}
-
-.theme-toggle[hidden] {
-  display: none;
-}
-
-.theme-toggle .icon {
-  --icon-size: 1.25rem;          /* 20 */
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .theme-toggle,
-  .theme-toggle.is-visible {
-    transform: none;
-  }
-
-  .theme-toggle {
-    transition: opacity 200ms var(--ease), visibility 0s linear 200ms;
-  }
-
-  .theme-toggle.is-visible {
-    transition: opacity 200ms var(--ease), visibility 0s;
-  }
-}
-
 /* ---------- Top fade ----------
    The bottom fade, mirrored: same 96 height (plus the safe area), same
    gradient and two blur layers, flipped to run down from the top edge.
@@ -436,7 +378,6 @@ button.avatar {
    soft shadow. Falls back to the solid page colour without blur. */
 .page-nav-list,
 .page-nav-toggle,
-.theme-toggle,
 .logo {
   border: 1px solid rgb(255 255 255 / 55%);
   background-color: var(--glass-bg);
@@ -458,13 +399,22 @@ button.avatar {
   white-space: nowrap;
 }
 
+/* Small tablet (480 to 599): the links sit closer, 24 apart with 16 at
+   the ends, so the full nav (links plus the three round buttons) fits
+   from 480 up instead of collapsing until about 534. */
+@media (min-width: 30em) and (max-width: 37.4375em) {
+  .page-nav-list {
+    column-gap: var(--space-4);    /* 24 */
+    padding-inline: var(--space-3); /* 16 */
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   /* Dark mode: the glass stays white with dark text. The tint goes up to
      85%, since 60% white over a dark page reads as muddy grey, and the
      colour roles inside switch back to their light values. */
   .page-nav-list,
   .page-nav-toggle,
-  .theme-toggle,
   .logo {
     --glass-bg: rgb(255 255 255 / 85%);
     --color-text: var(--type-light-body);
@@ -480,14 +430,13 @@ button.avatar {
       0 1px 2px rgb(0 0 0 / 30%);
   }
 
-  .logo-link:focus-visible, .page-nav-toggle:focus-visible, .theme-toggle:focus-visible { outline-color: #ffffff; }
+  .logo-link:focus-visible, .page-nav-toggle:focus-visible { outline-color: #ffffff; }
   .page-nav-link:focus-visible { outline-offset: -2px; }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .page-nav-list,
   .page-nav-toggle,
-  .theme-toggle,
   .logo {
     background-color: var(--color-bg);
     border-color: var(--color-border);
@@ -1126,16 +1075,6 @@ a.app-icon:hover {
           mask-image: url("../assets/copy.svg");
 }
 
-.icon-sun {
-  -webkit-mask-image: url("../assets/sun.svg");
-          mask-image: url("../assets/sun.svg");
-}
-
-.icon-moon {
-  -webkit-mask-image: url("../assets/moon.svg");
-          mask-image: url("../assets/moon.svg");
-}
-
 .icon-linkedin {
   -webkit-mask-image: url("../assets/linkedin.svg");
           mask-image: url("../assets/linkedin.svg");
@@ -1179,13 +1118,15 @@ a[target="_blank"]:not(.app-icon)::after {
 }
 
 /* ---------- Cookie consent ----------
-   Banner pinned to the bottom edge, plus the footer link that reopens it.
+   Banner floating 16 above the nav, so the nav stays where it is and
+   usable, plus the footer link that reopens it.
    Decline and Accept share one style so neither choice is steered. */
 
 .analytics-prompt {
   position: fixed;
   inset-inline: var(--space-3);
-  bottom: var(--space-3);
+  /* nav offset (24) + nav height (46) + 16 gap */
+  bottom: calc(var(--space-4) + var(--target-size) + 2px + var(--space-3) + env(safe-area-inset-bottom, 0px));
   z-index: 50;
   display: flex;
   flex-direction: column;
@@ -1200,7 +1141,8 @@ a[target="_blank"]:not(.app-icon)::after {
   box-shadow: 0 8px 32px rgb(0 0 0 / 12%);
 }
 
-.has-consent .page-nav{bottom:calc(var(--consent-h) + 24px)}
+/* The open menu panel rises over the banner rather than under it. */
+.page-nav.is-open{z-index:60}
 html.has-consent body{padding-bottom:var(--consent-h)}
 html.has-consent{scroll-padding-bottom:calc(var(--consent-h) + 96px)}
 
@@ -1256,13 +1198,6 @@ html.has-consent{scroll-padding-bottom:calc(var(--consent-h) + 96px)}
   color: var(--color-title);
 }
 
-@media (min-width: 48em) {
-  .analytics-prompt {
-    inset-inline: auto var(--space-4);
-    bottom: var(--space-4);
-    margin-inline: 0;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .analytics-prompt-button {

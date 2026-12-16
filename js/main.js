@@ -59,7 +59,7 @@ function initNavMenu() {
   const narrow = matchMedia("(max-width: 29.9375em)");
   const bar = nav.querySelector(".page-nav-bar") || nav;
   const buttons = [...nav.querySelectorAll(".page-nav-call")];
-  const room = 16; // keep at least this much air between the two groups
+  const room = 8; // keep at least this much air between the two groups
 
   /* Does the full nav (links pill plus the contact buttons) fit the bar?
      Measured with the links laid out as a row, then put back, with
@@ -171,42 +171,8 @@ function initCopyButtons() {
   });
 }
 
-/* Light or dark switch: appears once the page has scrolled 500px and
-   hides again above that. Shows a moon in light mode (switch to dark) and
-   a sun in dark mode (switch to light). The theme itself is applied by
-   js/theme.js. */
-function initThemeToggle() {
-  const button = document.querySelector(".theme-toggle");
-  const icon = button?.querySelector(".icon");
-  if (!button || !icon || !window.siteTheme) return;
-
-  function render() {
-    const dark = window.siteTheme.current() === "dark";
-    icon.classList.toggle("icon-sun", dark);
-    icon.classList.toggle("icon-moon", !dark);
-    button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-  }
-
-  function onScroll() {
-    const show = window.scrollY > 500;
-    if (!show && button.contains(document.activeElement)) button.blur();
-    button.classList.toggle("is-visible", show);
-  }
-
-  button.addEventListener("click", () => {
-    window.siteTheme.set(window.siteTheme.current() === "dark" ? "light" : "dark");
-  });
-  document.addEventListener("themechange", render);
-
-  button.hidden = false;
-  render();
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   initPageNav();
   initLightbox();
   initCopyButtons();
-  initThemeToggle();
 });
