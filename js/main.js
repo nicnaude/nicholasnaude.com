@@ -57,6 +57,29 @@ function initNavMenu() {
   if (!nav || !toggle || !list) return;
 
   const narrow = matchMedia("(max-width: 29.9375em)");
+  const bar = nav.querySelector(".page-nav-bar") || nav;
+  const buttons = [...nav.querySelectorAll(".page-nav-call")];
+  const room = 16; // keep at least this much air between the two groups
+
+  /* Does the full nav (links pill plus the contact buttons) fit the bar?
+     Measured with the links laid out as a row, then put back, with
+     transitions off so nothing flickers. */
+  function fullNavFits() {
+    const wasCollapsed = nav.classList.contains("is-collapsible");
+    nav.classList.add("is-measuring");
+    nav.classList.remove("is-collapsible");
+    const gap = parseFloat(getComputedStyle(bar).columnGap) || 0;
+    const shown = buttons.filter((b) => b.offsetWidth > 0);
+    const needed =
+      list.offsetWidth +
+      shown.reduce((sum, b) => sum + b.offsetWidth + gap, 0) +
+      room;
+    const fits = needed <= bar.clientWidth;
+    nav.classList.toggle("is-collapsible", wasCollapsed);
+    void nav.offsetWidth; // apply the restored state before transitions return
+    nav.classList.remove("is-measuring");
+    return fits;
+  }
 
   function setOpen(open) {
     nav.classList.toggle("is-open", open);
@@ -64,9 +87,10 @@ function initNavMenu() {
   }
 
   function sync() {
-    toggle.hidden = !narrow.matches;
-    nav.classList.toggle("is-collapsible", narrow.matches);
-    if (!narrow.matches) setOpen(false);
+    const collapse = narrow.matches || !fullNavFits();
+    if (toggle.hidden === collapse) toggle.hidden = !collapse;
+    nav.classList.toggle("is-collapsible", collapse);
+    if (!collapse) setOpen(false);
   }
 
   toggle.addEventListener("click", () => {
@@ -89,6 +113,8 @@ function initNavMenu() {
   });
 
   narrow.addEventListener("change", sync);
+  new ResizeObserver(sync).observe(bar);
+  document.fonts?.ready.then(sync); // the links' width depends on the web font
   sync();
 }
 

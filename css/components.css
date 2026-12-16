@@ -356,10 +356,11 @@ button.avatar {
   pointer-events: auto;
 }
 
-/* Links (or the menu button) at the far left; WhatsApp and the contact
-   pill together at the far right, 4 apart. */
-.page-nav-whatsapp {
-  margin-left: auto;
+/* Links (or the menu button) at the far left, pushing the contact
+   buttons together to the far right, 4 apart. */
+.page-nav-list,
+.page-nav-toggle {
+  margin-right: auto;
 }
 
 /* Block-level items, so no inline line box adds space under the links:
@@ -468,55 +469,60 @@ button.avatar {
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-@media (max-width: 29.9375em) {
-  /* The links become a panel above the menu button, anchored at its
-     bottom-left and growing up and to the right. Hidden (and out of the
-     tab order) until opened. */
-  .page-nav.is-collapsible .page-nav-list {
-    position: absolute;
-    left: 0;
-    bottom: calc(100% + var(--space-1)); /* 8 above the button */
-    flex-direction: column;
-    min-width: 11rem;
-    padding: var(--space-1);       /* 8 */
-    border-radius: 22px;
-    transform-origin: bottom left;
-    opacity: 0;
-    visibility: hidden;
-    transform: scale(0.85);
-    transition: opacity var(--duration) var(--ease),
-                transform 240ms var(--ease),
-                visibility 0s linear 240ms;
-  }
-
-  .page-nav.is-open .page-nav-list {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: opacity var(--duration) var(--ease),
-                transform 240ms var(--ease),
-                visibility 0s;
-  }
-
-  .page-nav.is-collapsible .page-nav-link {
-    width: 100%;
-    padding-inline: var(--space-3); /* 16 */
-  }
-
-  /* The open panel floats higher than the bar: a wide soft spread lifts
-     it off the page and a tight one defines its edge. Light enough to
-     read as glass, not a dark box. */
-  .page-nav.is-collapsible .page-nav-list {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 70%),
-      inset 0 -1px 0 rgb(0 0 0 / 4%),
-      0 16px 48px rgb(0 0 0 / 14%),
-      0 4px 12px rgb(0 0 0 / 8%),
-      0 1px 2px rgb(0 0 0 / 6%);
-  }
+/* Collapsed nav: set by JS below 480, or wider whenever the full nav
+   wouldn't fit its bar. */
+/* The links become a panel above the menu button, anchored at its
+   bottom-left and growing up and to the right. Hidden (and out of the
+   tab order) until opened. */
+.page-nav.is-collapsible .page-nav-list {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--space-1)); /* 8 above the button */
+  flex-direction: column;
+  min-width: 11rem;
+  padding: var(--space-1);       /* 8 */
+  border-radius: 22px;
+  transform-origin: bottom left;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.85);
+  transition: opacity var(--duration) var(--ease),
+              transform 240ms var(--ease),
+              visibility 0s linear 240ms;
 }
 
-@media (max-width: 29.9375em) and (prefers-color-scheme: dark) {
+.page-nav.is-open .page-nav-list {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity var(--duration) var(--ease),
+              transform 240ms var(--ease),
+              visibility 0s;
+}
+
+.page-nav.is-collapsible .page-nav-link {
+  width: 100%;
+  padding-inline: var(--space-3); /* 16 */
+}
+
+/* The open panel floats higher than the bar: a wide soft spread lifts
+   it off the page and a tight one defines its edge. Light enough to
+   read as glass, not a dark box. */
+.page-nav.is-collapsible .page-nav-list {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    inset 0 -1px 0 rgb(0 0 0 / 4%),
+    0 16px 48px rgb(0 0 0 / 14%),
+    0 4px 12px rgb(0 0 0 / 8%),
+    0 1px 2px rgb(0 0 0 / 6%);
+}
+
+/* While JS measures whether the full nav fits, nothing animates. */
+.page-nav.is-measuring .page-nav-list {
+  transition: none;
+}
+
+@media (prefers-color-scheme: dark) {
   .page-nav.is-collapsible .page-nav-list {
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 70%),
@@ -553,10 +559,10 @@ button.avatar {
 
 /* WhatsApp: the Call pill in green, to the left of Email (or Call).
    WhatsApp's own #25d366 can't carry white text (2.0:1), so a deeper
-   green that still reads as WhatsApp: white on it 5.1:1. No new-tab
+   green that still reads as WhatsApp. No new-tab
    mark here: the pill is a button, not a link in text. */
 .page-nav-whatsapp {
-  background-color: #00803a;
+  background-color: #00803a;     /* white on it 5.1:1 */
   box-shadow: 0 8px 32px rgb(0 128 58 / 25%), 0 1px 2px rgb(0 0 0 / 10%);
 }
 
@@ -564,16 +570,26 @@ button.avatar {
   background-color: #006b30;     /* a step deeper, white on it 6.6:1 */
 }
 
-/* Desktop (1024 and up): Email. Phone and tablet: Call. */
+/* Desktop (1024 and up): Email (blue), WhatsApp. Phone and tablet
+   (1023 and narrower): Email, WhatsApp, Call as round buttons. The
+   markup is in that order, so tab order matches what's on screen. */
 @media (min-width: 64em) {
   .page-nav-phone {
     display: none;
   }
 }
 
+/* Phone and tablet: round buttons, all with white glyphs. Email keeps
+   the nav blue, as on desktop (8.3:1); Call burnt orange (5.2:1), WhatsApp the desktop green (5.1:1). Hover
+   takes each a step deeper. */
 @media (max-width: 63.9375em) {
-  .page-nav-email {
-    display: none;
+  .page-nav-phone {
+    background-color: #c2410c;
+    box-shadow: 0 8px 32px rgb(194 65 12 / 25%), 0 1px 2px rgb(0 0 0 / 10%);
+  }
+
+  .page-nav-phone:hover {
+    background-color: #9a3412;   /* white on it 7.3:1 */
   }
 }
 
@@ -625,6 +641,52 @@ button.avatar {
   .page-nav.is-collapsible .page-nav-list,
   .page-nav.is-open .page-nav-list {
     transition: none;
+  }
+}
+
+/* On load, the links pill (or, when the nav is collapsed, the menu
+   button) and then the contact buttons pop up from below the screen one
+   after another, 70ms apart, each overshooting
+   a little and settling: a quick, playful bounce. About 0.7s in all.
+   Skipped for anyone who asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-nav-toggle,
+  .page-nav:not(.is-collapsible) .page-nav-list, /* not the collapsed panel, which has its own open/close */
+  .page-nav-call {
+    animation: nav-pop-in 520ms var(--ease) both;
+  }
+
+  .page-nav-email {
+    animation-delay: 70ms;
+  }
+
+  .page-nav-whatsapp {
+    animation-delay: 140ms;
+  }
+
+  .page-nav-phone {
+    animation-delay: 210ms;
+  }
+}
+
+@keyframes nav-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(100% + var(--space-6))); /* below the screen edge */
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-14px);  /* overshoot */
+  }
+  70% {
+    transform: translateY(4px);    /* dip */
+  }
+  85% {
+    transform: translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
   }
 }
 
