@@ -22,7 +22,3 @@ Highlights:
 - [Portfolio](https://nicholasnaude.com/): about, experience and contact details
 - [Contact](https://nicholasnaude.com/#contact): email, WhatsApp, phone and LinkedIn
 - [LinkedIn](https://www.linkedin.com/in/nicnaude)
-
-## Optional
-
-- [Batch It privacy policy](https://nicholasnaude.com/batch-it/): privacy policy for Batch It, an app by Nicholas
